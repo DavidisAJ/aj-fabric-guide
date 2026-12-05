@@ -208,6 +208,29 @@ body:has(#bookDlg[open]){overflow:hidden}
   .hero-actions a { font-size:14px; }
 }
 
+
+/* Project shortcuts and book-level filters. */
+.project-filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 10px}
+.project-filters button,.color-tools select,.color-tools input{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);min-height:44px}
+.project-filters button{font-size:14px;font-weight:500;padding:8px 16px;line-height:1.3;border-radius:4px;cursor:pointer}
+.project-filters button:hover,.color-tools select:hover,.color-tools input:hover{border-color:var(--gold)}
+.project-filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.project-filters button:focus-visible,.color-tools :is(select,input):focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.project-count{font-size:14px;color:var(--soft);margin:0 0 20px}
+.project-note{max-width:62ch;margin:14px 0 8px;color:var(--ink)}
+.book .chips span{display:block;overflow:hidden;background:var(--card)}
+.book-groups>section+section{margin-top:28px}
+.book-groups .books{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.book-groups .grp{margin:0 0 14px;padding:0;border:0}
+.color-tools{margin:0 0 12px}
+.color-tools label{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;font-weight:600}
+.color-tools select,.color-tools input{max-width:100%;border-radius:4px;font-size:16px;padding:6px 12px}
+.color-tools select{cursor:pointer}
+.color-tools [hidden],#dlgSw .sw-btn[hidden]{display:none}
+@media(max-width:550px){
+  .project-filters{display:grid;grid-template-columns:1fr 1fr}
+  .project-filters button{padding:8px 4px}
+}
 </style>
 </head>
 <body>
@@ -276,7 +299,10 @@ body:has(#bookDlg[open]){overflow:hidden}
     <div class="wrap">
       <h2>Sample books</h2>
       <p class="lead" style="margin:0 0 24px">Open a book to see every color, the specs and how it holds up. Tap a color to see it up close.</p>
-      <div class="books" id="bookGrid"></div>
+      <div class="project-filters" id="projectFilters" role="group" aria-label="Filter sample books by project"></div>
+      <p class="project-note" id="projectNote" hidden></p>
+      <p class="project-count" id="projectCount" role="status"></p>
+      <div class="book-groups" id="bookGrid"></div>
       <p class="note">Want something else? We carry the full Charlotte Fabrics line. <a href="https://www.charlottefabrics.com/product-category/samplebooks/" target="_blank" rel="noopener">Browse all their sample books</a> and send us the name of the one you like.</p>
     </div>
   </section>
@@ -309,7 +335,10 @@ body:has(#bookDlg[open]){overflow:hidden}
             <p id="dlgDesc"></p>
             <table class="specs"><tbody id="dlgSpecs"></tbody></table>
           </details>
-          <p class="count" id="dlgCount"></p>
+          <div class="color-tools" id="colorTools" hidden>
+            <label id="familyLabel" hidden>Color family <select id="colorFamily" aria-controls="dlgSw"></select></label>
+            <label id="patternLabel" hidden>Find a pattern <input id="patternCode" type="search" placeholder="e.g. F300-333" aria-controls="dlgSw"></label>
+          </div><p class="count" id="dlgCount"></p>
           <div class="swatches" id="dlgSw"></div>
         </div>
       </div>
@@ -510,10 +539,58 @@ document.getElementById('cards').innerHTML = fabrics.map(fabric => {
 
 const chipCols=b=>b.list.filter((_,i)=>i%Math.ceil(b.list.length/8)===0).slice(0,8);
 const bookCard=b=>`<button class="book" data-book="${b.id}">
-  <div class="cover"><img src="${b.cover}" alt="${esc(b.name)} sample book" loading="lazy" onerror="this.remove()"><div class="chips">${chipCols(b).map(c=>`<span style="background:url('${c.img}') center/cover"></span>`).join('')}</div></div>
+  <div class="cover"><img src="${b.cover}" alt="${esc(b.name)} sample book" loading="lazy" onerror="this.remove()"><div class="chips">${chipCols(b).map(c=>`<span><img src="${c.img}" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>`).join('')}</div></div>
   <div class="info"><h3>${esc(b.name)}</h3><div class="meta">${b.kind} · ${b.list.length} colors · from ${money(b.price)} a yard</div><div class="go">Open the book</div></div></button>`;
-const groups=[['Fabrics, from $57 a yard',b=>b.kind==='Fabric'],['Vinyls and leather looks, from $57 a yard',b=>b.kind==='Vinyl & leather look'],['Performance fabric, from $68.90 a yard',b=>b.kind==='Performance fabric']];
-document.getElementById('bookGrid').outerHTML=groups.map(([h,f])=>`<h3 class="grp">${h}</h3><div class="books">${books.filter(f).map(bookCard).join('')}</div>`).join('')+'<div id="bookGrid" hidden></div>';
+const groups=[['Fabrics',b=>b.kind==='Fabric'],['Vinyls and leather looks',b=>b.kind==='Vinyl & leather look'],['Performance fabric',b=>b.kind==='Performance fabric']];
+const projects = {
+  all: {name: 'All books'},
+  sofas: {
+    name: 'Sofas & sectionals',
+    books: ['value-tweed', 'value-boucle', 'value-chenille', 'value-modern', 'durables-iv'],
+    note: 'For a sofa you use every day, start with a textured weave or a stain-resistant performance fabric.'
+  },
+  dining: {
+    name: 'Dining chairs & stools',
+    books: ['value-classics', 'value-plaids', 'ultrahyde-pro-ii', 'marine-vinyl-ii'],
+    note: 'For dining seats, we like wipe-clean vinyl for spills and small-scale patterns for a tailored look.'
+  },
+  commercial: {
+    name: 'Restaurant & hotel seating',
+    books: ['ultrahyde-pro-ii', 'marine-vinyl-ii', 'durables-iv'],
+    note: 'For booths and lounge seating, start with easy-clean materials and match the finish to your team’s cleaning routine.'
+  }
+};
+
+// Drafts can be reviewed at ?preview=use-copy#books until the shop approves them.
+const showProjectNotes = new URLSearchParams(location.search).get('preview') === 'use-copy';
+const projectFilters = document.getElementById('projectFilters');
+projectFilters.innerHTML = Object.entries(projects).map(([key, project]) =>
+  `<button type="button" data-use="${key}" aria-controls="bookGrid" aria-pressed="false">${esc(project.name)}</button>`
+).join('');
+
+function showProject(key) {
+  const project = projects[key];
+  const matches = project.books ? books.filter(book => project.books.includes(book.id)) : books;
+  const bookGrid = document.getElementById('bookGrid');
+  bookGrid.innerHTML = groups.map(([heading, inGroup]) => {
+    const groupBooks = matches.filter(inGroup);
+    if (!groupBooks.length) return '';
+    const startingPrice = Math.min(...groupBooks.map(book => book.price));
+    return `<section><h3 class="grp">${esc(heading)}, from ${money(startingPrice)} a yard</h3><div class="books">${groupBooks.map(bookCard).join('')}</div></section>`;
+  }).join('');
+  projectFilters.querySelectorAll('button').forEach(button => {
+    button.setAttribute('aria-pressed', button.dataset.use === key);
+  });
+  const note = document.getElementById('projectNote');
+  note.hidden = !(showProjectNotes && project.note);
+  note.textContent = note.hidden ? '' : project.note;
+  document.getElementById('projectCount').textContent = `${matches.length} ${matches.length === 1 ? 'book' : 'books'}`;
+}
+projectFilters.addEventListener('click', event => {
+  const button = event.target.closest('button[data-use]');
+  if (button) showProject(button.dataset.use);
+});
+showProject('all');
 document.getElementById('books').addEventListener('click',e=>{const t=e.target.closest('.book');if(t)openBook(t.dataset.book)});
 const dlg=document.getElementById('bookDlg');
 // Enable after the published Typeform includes the lowercase URL parameter "fabric".
@@ -564,6 +641,60 @@ quoteLink.addEventListener('click', async event => {
     manualFabric.select();
   }
 });
+// Tags describe a swatch's dominant family. Keep code-only patterns searchable by code.
+const familyTags = {
+  neutrals: 'alabaster almond beige black bone buttermilk chalk cotton cream desert dune ebony fawn flax frost ivory jet licorice mushroom oat onyx parchment pearl porcelain putty raven rice sand snow sugar taupe tusk vanilla wheat white',
+  browns: 'bark beaver bison brandy bronze buckskin camel cappuccino caramel cedar chestnut chocolate cinnamon clay clove cocoa coffee cognac copper earth espresso hazelnut hazelwood hickory latte mahogany maple mink mocha peanut pecan praline pueblo sable saddle sepia tan tobacco tranquil truffle umber walnut whiskey',
+  grays: 'ash carbon charcoal concrete dolphin dove flannel flint fog granite graphite gun-metal gunmetal iron lead pebble pewter platinum shadow silver slate smoke steel sterling stone storm zinc',
+  blues: 'admiral aegean artic-blue atlantic azure baltic blue bluejay cobalt denim harbor indigo ink marine midnight navy night ocean oxford persian rain royal sapphire sky turquoise twilight',
+  greens: 'apple clover cypress evergreen fern herb ivy juniper leaf mint-chocolate moss olive parrot pine pistachio sage sprout thyme wintermoss',
+  reds: 'adobe barnwood brick burgundy cherry chili crimson currant garnet henna merlot ruby rust sangria sienna spice terracotta tomato watermelon wine',
+  accents: 'brass honey pumpkin sunglow'
+};
+const familyLabels = {neutrals:'Neutrals', browns:'Browns', grays:'Grays', blues:'Blues', greens:'Greens', reds:'Reds', accents:'Golds & oranges', other:'Other colors'};
+const familyByName = new Map();
+for (const [family, names] of Object.entries(familyTags)) {
+  for (const name of names.split(' ')) familyByName.set(name, family);
+}
+
+function setUpSwatchFilters(book, grid) {
+  const tools = document.getElementById('colorTools');
+  const select = document.getElementById('colorFamily');
+  const search = document.getElementById('patternCode');
+  const count = document.getElementById('swatchCount');
+  const isLarge = book.list.length >= 40;
+  const codeOnly = book.list.every(color => color.name === 'Pattern');
+  tools.hidden = !isLarge;
+  document.getElementById('familyLabel').hidden = !isLarge || codeOnly;
+  document.getElementById('patternLabel').hidden = !isLarge || !codeOnly;
+  select.onchange = search.oninput = null;
+  search.value = '';
+  const unit = codeOnly ? 'patterns' : 'colors';
+  count.textContent = `${book.list.length} ${unit}`;
+  if (!isLarge) return;
+
+  const tags = book.list.map(color => familyByName.get(color.name.toLowerCase().replaceAll(' ', '-')) || 'other');
+  const available = new Set(tags);
+  select.innerHTML = '<option value="all">All colors</option>' +
+    Object.entries(familyLabels).filter(([key]) => available.has(key))
+      .map(([key, label]) => `<option value="${key}">${label}</option>`).join('');
+
+  function applyFilter() {
+    const code = search.value.trim().toUpperCase();
+    let visible = 0;
+    for (const button of grid.children) {
+      const index = Number(button.dataset.i);
+      const match = codeOnly ? book.list[index].code.includes(code) : select.value === 'all' || tags[index] === select.value;
+      button.hidden = !match;
+      if (match) visible++;
+    }
+    count.textContent = visible === book.list.length ? `${visible} ${unit}` :
+      visible ? `${visible} of ${book.list.length} ${unit}` : 'No matching patterns. Try a shorter code.';
+  }
+  select.onchange = applyFilter;
+  search.oninput = applyFilter;
+}
+
 const openBook=id=>{const b=books.find(x=>x.id===id);
   if (!b) { if (dlg.open) dlg.close(); return; }
   dlg.dataset.bookHash = '#book-' + id;
@@ -574,11 +705,12 @@ const openBook=id=>{const b=books.find(x=>x.id===id);
   dlg.querySelector('.swatch-options').scrollTop = 0;
   dlg.querySelector('.pick').scrollTop = 0;
   document.getElementById('dlgSpecs').innerHTML=b.specs.map(([k,v])=>`<tr><td>${k}</td><td>${esc(v)}</td></tr>`).join('');
-  document.getElementById('dlgCount').innerHTML=`${b.list.length} colors · <a href="${b.book}" target="_blank" rel="noopener">see the book on Charlotte Fabrics</a>`;
+  document.getElementById('dlgCount').innerHTML=`<span id="swatchCount" role="status"></span> · <a href="${b.book}" target="_blank" rel="noopener">See the full book on Charlotte Fabrics</a>`;
   const sw=document.getElementById('dlgSw');
   sw.innerHTML=b.list.map((c,i)=>`<button class="sw-btn" data-i="${i}" aria-pressed="false"><span class="im"><img src="${c.img}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"></span><span><b>${esc(c.name)}</b><br>${c.code}</span></button>`).join('');
   sw.onclick=e=>{const t=e.target.closest('.sw-btn');if(t)pick(b,b.list[+t.dataset.i],t)};
   pick(b,b.list[0],sw.firstElementChild);
+  setUpSwatchFilters(b, sw);
   if(!dlg.open)dlg.showModal();
   if(location.hash!=='#book-'+id)history.replaceState(null,'','#book-'+id)};
 const closeBook=()=>{if(dlg.open)dlg.close()};
