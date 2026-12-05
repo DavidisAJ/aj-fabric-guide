@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="A&J Upholstery fabric and price guide: vinyl, upholstery fabric, performance fabric, velvet and leather, with starting prices per yard. Las Vegas, NV.">
 <title>A&J Fabric Guide</title>
+<script>document.documentElement.classList.add("guide-app");</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -172,6 +173,20 @@ body:has(#bookDlg[open]){overflow:hidden}
 .hero-browse:hover { background:var(--bg); color:var(--ink); }
 .hero-quote { text-decoration:underline; text-decoration-color:var(--gold); text-underline-offset:5px; }
 .hero-quote:hover { text-decoration-color:currentColor; }
+.home-collections { margin-top:clamp(30px,5vw,64px); }
+.home-collections-head { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 20px; }
+.home-collections-head h2 { margin:0; font-size:clamp(27px,3vw,36px); }
+.home-collections-head a { display:inline-flex; align-items:center; min-height:44px; font-size:14px; text-underline-offset:4px; }
+.home-collections ul { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 clamp(16px,3vw,42px); padding:0; margin:10px 0 0; list-style:none; }
+.home-collections li { border-top:1px solid var(--line); }
+.home-collections li a { display:flex; flex-direction:column; align-items:flex-start; gap:4px; min-height:48px; padding:13px 0; text-decoration:none; }
+.home-collections li strong { font-weight:600; text-decoration:underline; text-decoration-color:var(--gold); text-underline-offset:4px; }
+.home-collections li a:hover strong { text-decoration-color:currentColor; }
+.home-collections li span { font-size:14px; color:var(--soft); }
+@media(max-width:700px) {
+  .home-collections ul { grid-template-columns:1fr; }
+  .home-collections li a { flex-direction:row; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 12px; }
+}
 .hero-visual { overflow:hidden; isolation:isolate; position:relative; aspect-ratio:4/3; background:#d8ccbb; }
 .hero-visual > img { display:block; width:100%; height:100%; object-fit:cover; }
 .material-cut { position:absolute; width:45%; height:74%; background-size:cover; background-position:center; box-shadow:1px 4px 8px #21170f33; }
@@ -231,6 +246,15 @@ body:has(#bookDlg[open]){overflow:hidden}
   .project-filters{display:grid;grid-template-columns:1fr 1fr}
   .project-filters button{padding:8px 4px}
 }
+/* Keep each destination independent while preserving existing shared URLs. */
+.guide-app main > section:not(.active-page){display:none}
+.guide-app main{min-height:65vh}
+.guide-app main > section:not(.hero){padding-top:clamp(28px,4vw,56px)}
+.top nav a[aria-current="page"]{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:5px}
+.page-path{font-size:14px;margin:0 0 20px;color:var(--soft)}
+.page-path a{text-underline-offset:3px}
+.visit .page-path{color:inherit}
+.guide-app main h2:focus,.guide-app main h1:focus{outline:none}
 </style>
 </head>
 <body>
@@ -247,14 +271,14 @@ body:has(#bookDlg[open]){overflow:hidden}
 </header>
 
 <main>
-  <section class="hero band" id="guide" aria-labelledby="guideTitle">
+  <section class="hero band active-page" id="guide" aria-labelledby="guideTitle">
     <div class="wrap hero-layout">
       <div class="hero-copy">
         <h1 id="guideTitle">Find the right fabric for your piece.</h1>
         <p class="lead">Compare materials, browse colors, or send us a photo for help choosing.</p>
         <p class="hero-prices"><span>Vinyl from <b>$23/yd</b></span><span class="price-divider" aria-hidden="true">·</span><span>Upholstery fabric from <b>$42.90/yd</b></span></p>
         <div class="hero-actions">
-          <a class="hero-browse" href="#books">Browse fabrics</a>
+          <a class="hero-browse" href="#fabrics">Browse fabrics</a>
           <a class="hero-quote" href="https://form.typeform.com/to/lQnDheKb">Get a project quote</a>
         </div>
       </div>
@@ -267,12 +291,24 @@ body:has(#bookDlg[open]){overflow:hidden}
         <span class="material-cut" style="background-image:url('https://www.charlottefabrics.com/wp-content/uploads/2026/01/D5087-Navy_Large-1-31-2025-300x300.jpg')"></span>
       </div>
     </div>
+    <div class="wrap home-collections">
+      <div class="home-collections-head">
+        <h2>Browse online sample books</h2>
+        <a href="#prices">Compare all material prices</a>
+      </div>
+      <ul>
+        <li><a href="#designer-books"><strong>Designer fabrics &amp; vinyl</strong><span>From $57 per yard</span></a></li>
+        <li><a href="#book-ultrahyde-pro-ii"><strong>High-performance vinyl</strong><span>From $58 per yard</span></a></li>
+        <li><a href="#book-durables-iv"><strong>Performance fabric</strong><span>From $68.90 per yard</span></a></li>
+      </ul>
+    </div>
   </section>
 
   <section class="band" id="prices" aria-labelledby="priceHeading">
     <div class="wrap compare-layout">
       <div>
-        <h2 id="priceHeading">Compare material prices</h2>
+        <p class="page-path"><a href="#guide">Fabric guide home</a></p>
+        <h1 id="priceHeading">Compare material prices</h1>
         <p class="compare-lead">Browse starting prices by material. Shop-only photos are texture examples. Visit us to see the available colors.</p>
       </div>
       <div>
@@ -287,23 +323,28 @@ body:has(#bookDlg[open]){overflow:hidden}
     </div>
   </section>
 
-  <section class="band" id="fabrics" style="padding-top:0">
+  <section class="band" id="fabrics">
     <div class="wrap">
-      <h2>Material details</h2>
+      <p class="page-path"><a href="#guide">Fabric guide home</a></p>
+      <h1>Material details</h1>
       <p class="lead" style="margin:0 0 24px">Find a material that suits the way you use your furniture.</p>
       <div class="grid" id="cards"></div>
     </div>
   </section>
 
-  <section class="band" id="books" style="padding-top:0">
+  <section class="band" id="books">
     <div class="wrap">
-      <h2>Sample books</h2>
-      <p class="lead" style="margin:0 0 24px">Open a book to see every color, the specs and how it holds up. Tap a color to see it up close.</p>
-      <div class="project-filters" id="projectFilters" role="group" aria-label="Filter sample books by project"></div>
-      <p class="project-note" id="projectNote" hidden></p>
+      <p class="page-path"><a href="#guide">Fabric guide home</a></p>
+      <h1 id="libraryTitle">Sample books</h1>
+      <p class="lead" id="libraryIntro" style="margin:0 0 24px">Open a book to see every color, the specs and how it holds up. Tap a color to see it up close.</p>
+      <p class="note" id="allBooksLink" hidden><a href="#books">View all sample books</a></p>
+      <div id="projectBrowseTools">
+        <div class="project-filters" id="projectFilters" role="group" aria-label="Filter sample books by project"></div>
+        <p class="project-note" id="projectNote" hidden></p>
+      </div>
       <p class="project-count" id="projectCount" role="status"></p>
       <div class="book-groups" id="bookGrid"></div>
-      <p class="note">Want something else? We carry the full Charlotte Fabrics line. <a href="https://www.charlottefabrics.com/product-category/samplebooks/" target="_blank" rel="noopener">Browse all their sample books</a> and send us the name of the one you like.</p>
+      <p class="note" id="supplierBooksNote">Want something else? We carry the full Charlotte Fabrics line. <a href="https://www.charlottefabrics.com/product-category/samplebooks/" target="_blank" rel="noopener">Browse all their sample books</a> and send us the name of the one you like.</p>
     </div>
   </section>
 
@@ -345,10 +386,11 @@ body:has(#bookDlg[open]){overflow:hidden}
     </div>
   </dialog>
 
-  <section class="band" id="quote" style="padding-top:0">
+  <section class="band" id="quote">
     <div class="wrap cta">
       <div>
-        <h2>Get a quote for your piece</h2>
+        <p class="page-path"><a href="#guide">Fabric guide home</a></p>
+        <h1>Get a quote for your piece</h1>
         <p class="lead">Send a photo of your furniture. You can choose a fabric now or visit the shop to see samples.</p>
       </div>
       <a class="ctabtn" href="https://form.typeform.com/to/lQnDheKb">Get a project quote</a>
@@ -358,7 +400,8 @@ body:has(#bookDlg[open]){overflow:hidden}
   <section class="band visit" id="visit">
     <div class="wrap">
       <div>
-        <h2>See them in person</h2>
+        <p class="page-path"><a href="#guide">Fabric guide home</a></p>
+        <h1>Visit our Las Vegas shop</h1>
         <p>Colors look different on a screen. Come feel the samples at our shop, or send us a photo of your piece and we'll quote it.</p>
       </div>
       <div class="contact">
@@ -407,7 +450,8 @@ const fabrics=[
  {id:'designer',name:'Designer fabrics and vinyls',price:57,unit:'yd',
   about:'Our Charlotte Fabrics books: patterns, textures, velvets, leather-look and marine vinyls. Most are easy-clean performance fabrics.',
   best:['Hundreds of colors and patterns','Leather-look and marine vinyl','Easy-clean performance options'],
-  links:[['Open the sample books','#books',1],['Value fabrics','#book-value-tweed'],['Sueded Velvet','#book-sueded-velvet'],['Marine vinyl','#book-marine-vinyl-ii']]},
+  books:['value-stripes','value-tweed','value-plaids','value-boucle','value-modern','value-chenille','value-classics','sueded-velvet','goldenrod','leather-looks','marine-vinyl-ii'],
+  links:[['Browse designer books','#designer-books',1],['Value Tweed','#book-value-tweed'],['Sueded Velvet','#book-sueded-velvet'],['Marine Vinyl II','#book-marine-vinyl-ii']]},
  {id:'hpvinyl',name:'High-performance vinyl (UltraHyde Pro II)',price:58,unit:'yd',
   about:'Looks and feels like leather, for a lot less. Tougher than standard vinyl, ink and stain resistant, and easy to clean.',
   best:['Leather look on a budget','Restaurant and commercial seating','Pets and spills'],
@@ -512,9 +556,7 @@ function materialThumb(fabric) {
 }
 
 function priceRow(fabric) {
-  const hasBook = fabric.links.length > 0;
-  const link = hasBook ? fabric.links[0][1] : '#visit';
-  const action = hasBook ? 'Browse sample books' : 'View samples at our Las Vegas shop';
+  const [action, link] = fabric.links[0] || ['View samples at our Las Vegas shop', '#visit'];
   return `<a class="price-row" href="${link}">
     ${materialThumb(fabric)}
     <span><span class="row-name">${esc(fabric.name)}</span><span class="row-action">${action} <span aria-hidden="true">→</span></span></span>
@@ -538,9 +580,9 @@ document.getElementById('cards').innerHTML = fabrics.map(fabric => {
 }).join('');
 
 const chipCols=b=>b.list.filter((_,i)=>i%Math.ceil(b.list.length/8)===0).slice(0,8);
-const bookCard=b=>`<button class="book" data-book="${b.id}">
+const bookCard=b=>`<a class="book" data-book="${b.id}" href="#book-${b.id}">
   <div class="cover"><img src="${b.cover}" alt="${esc(b.name)} sample book" loading="lazy" onerror="this.remove()"><div class="chips">${chipCols(b).map(c=>`<span><img src="${c.img}" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>`).join('')}</div></div>
-  <div class="info"><h3>${esc(b.name)}</h3><div class="meta">${b.kind} · ${b.list.length} colors · from ${money(b.price)} a yard</div><div class="go">Open the book</div></div></button>`;
+  <div class="info"><h3>${esc(b.name)}</h3><div class="meta">${b.kind} · ${b.list.length} colors · from ${money(b.price)} a yard</div><div class="go">Open the book</div></div></a>`;
 const groups=[['Fabrics',b=>b.kind==='Fabric'],['Vinyls and leather looks',b=>b.kind==='Vinyl & leather look'],['Performance fabric',b=>b.kind==='Performance fabric']];
 const projects = {
   all: {name: 'All books'},
@@ -568,9 +610,27 @@ projectFilters.innerHTML = Object.entries(projects).map(([key, project]) =>
   `<button type="button" data-use="${key}" aria-controls="bookGrid" aria-pressed="false">${esc(project.name)}</button>`
 ).join('');
 
+const designerMaterial = fabrics.find(fabric => fabric.id === 'designer');
+const libraryIntro = document.getElementById('libraryIntro');
+const fullLibraryIntro = libraryIntro.textContent;
+let designerLibrary;
+let selectedProject = 'all';
+
+function showLibrary(designerOnly) {
+  if (designerOnly === designerLibrary) return;
+  designerLibrary = designerOnly;
+  document.getElementById('libraryTitle').textContent = designerOnly ? 'Designer Fabrics & Vinyl' : 'Sample books';
+  libraryIntro.textContent = designerOnly ? 'Choose a book to see its colors, patterns and fabric details.' : fullLibraryIntro;
+  document.getElementById('projectBrowseTools').hidden = designerOnly;
+  document.getElementById('allBooksLink').hidden = !designerOnly;
+  document.getElementById('supplierBooksNote').hidden = designerOnly;
+  showProject(designerOnly ? 'all' : selectedProject);
+}
+
 function showProject(key) {
   const project = projects[key];
-  const matches = project.books ? books.filter(book => project.books.includes(book.id)) : books;
+  const wantedBooks = designerLibrary ? designerMaterial.books : project.books;
+  const matches = wantedBooks ? books.filter(book => wantedBooks.includes(book.id)) : books;
   const bookGrid = document.getElementById('bookGrid');
   bookGrid.innerHTML = groups.map(([heading, inGroup]) => {
     const groupBooks = matches.filter(inGroup);
@@ -588,10 +648,11 @@ function showProject(key) {
 }
 projectFilters.addEventListener('click', event => {
   const button = event.target.closest('button[data-use]');
-  if (button) showProject(button.dataset.use);
+  if (button) {
+    selectedProject = button.dataset.use;
+    showProject(selectedProject);
+  }
 });
-showProject('all');
-document.getElementById('books').addEventListener('click',e=>{const t=e.target.closest('.book');if(t)openBook(t.dataset.book)});
 const dlg=document.getElementById('bookDlg');
 // Enable after the published Typeform includes the lowercase URL parameter "fabric".
 const fabricParameterEnabled = false;
@@ -695,9 +756,7 @@ function setUpSwatchFilters(book, grid) {
   search.oninput = applyFilter;
 }
 
-const openBook=id=>{const b=books.find(x=>x.id===id);
-  if (!b) { if (dlg.open) dlg.close(); return; }
-  dlg.dataset.bookHash = '#book-' + id;
+function openBook(b, code) {
   document.getElementById('dlgTitle').textContent=b.name;
   document.getElementById('dlgDesc').textContent = b.desc;
   document.getElementById('dlgPrice').textContent = `From ${money(b.price)}/yd`;
@@ -708,21 +767,101 @@ const openBook=id=>{const b=books.find(x=>x.id===id);
   document.getElementById('dlgCount').innerHTML=`<span id="swatchCount" role="status"></span> · <a href="${b.book}" target="_blank" rel="noopener">See the full book on Charlotte Fabrics</a>`;
   const sw=document.getElementById('dlgSw');
   sw.innerHTML=b.list.map((c,i)=>`<button class="sw-btn" data-i="${i}" aria-pressed="false"><span class="im"><img src="${c.img}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"></span><span><b>${esc(c.name)}</b><br>${c.code}</span></button>`).join('');
-  sw.onclick=e=>{const t=e.target.closest('.sw-btn');if(t)pick(b,b.list[+t.dataset.i],t)};
-  pick(b,b.list[0],sw.firstElementChild);
+  sw.onclick = event => {
+    const button = event.target.closest('.sw-btn');
+    if (!button) return;
+    const color = b.list[Number(button.dataset.i)];
+    pick(b, color, button);
+    history.replaceState(history.state, '', `#book-${b.id}/${encodeURIComponent(color.code)}`);
+  };
+  const match = b.list.findIndex(color => color.code === code);
+  const index = match < 0 ? 0 : match;
+  pick(b, b.list[index], sw.children[index]);
   setUpSwatchFilters(b, sw);
-  if(!dlg.open)dlg.showModal();
-  if(location.hash!=='#book-'+id)history.replaceState(null,'','#book-'+id)};
-const closeBook=()=>{if(dlg.open)dlg.close()};
-dlg.addEventListener('close', () => {
-  if (!dlg.open && location.hash === dlg.dataset.bookHash) {
-    history.replaceState(history.state, '', '#books');
+  if (!dlg.open) dlg.showModal();
+}
+
+const pages = ['guide', 'prices', 'fabrics', 'books', 'visit', 'quote'];
+const sections = pages.map(id => document.getElementById(id));
+let activeView = 'guide';
+let focusSequence = 0;
+const viewFor = name => name === 'designer-books' ? 'books' : name;
+const isPage = name => pages.includes(name) || name === 'designer-books';
+const stateForPage = () => history.state?.guideEntry || {};
+history.scrollRestoration = 'manual';
+
+function showPage(name) {
+  const view = viewFor(name);
+  if (view === 'books') showLibrary(name === 'designer-books');
+  for (const section of sections) section.classList.toggle('active-page', section.id === view);
+  for (const link of guideNav.querySelectorAll('a')) {
+    if (link.hash === '#' + view) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
   }
+  activeView = name;
+  return document.getElementById(view).querySelector('h1, h2');
+}
+
+function renderRoute(restoreFocus = true) {
+  const hash = location.hash.slice(1);
+  const entry = stateForPage();
+  const bookRoute = /^book-([a-z0-9-]+)(?:\/([A-Za-z0-9_-]+))?$/.exec(hash);
+  const book = bookRoute && books.find(item => item.id === bookRoute[1]);
+  if (book) {
+    const origin = isPage(entry.origin) ? entry.origin : 'books';
+    showPage(origin);
+    document.title = book.name + ' | A&J Fabric Guide';
+    openBook(book, bookRoute[2]);
+    return;
+  }
+
+  if (dlg.open) dlg.close();
+  const material = fabrics.find(item => item.id === hash);
+  const name = isPage(hash) ? hash : material ? 'fabrics' : bookRoute ? 'books' : 'guide';
+  const heading = showPage(name);
+  document.title = name === 'guide' ? 'A&J Fabric Guide' : heading.textContent + ' | A&J Fabric Guide';
+  const focusTarget = entry.focusId && document.getElementById(entry.focusId);
+  if (restoreFocus && heading) {
+    heading.tabIndex = -1;
+    (focusTarget || heading).focus({preventScroll:true});
+  }
+  if (typeof entry.scrollY === 'number') window.scrollTo(0, entry.scrollY);
+  else if (material) document.getElementById(material.id).scrollIntoView();
+  else window.scrollTo(0, 0);
+}
+
+// Keep normal link behavior for modified clicks, copied links and opening a new tab.
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link || link.target || event.defaultPrevented || event.button !== 0 ||
+      event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const hash = link.getAttribute('href');
+  if (!hash || (!isPage(hash.slice(1)) && !hash.startsWith('#book-'))) return;
+  event.preventDefault();
+  if (hash === location.hash) return;
+  if (!link.id) link.id = 'guide-focus-' + (++focusSequence);
+  // On mobile the menu closes on navigation, so restore focus to its visible toggle.
+  const focusId = guideNav.contains(link) && getComputedStyle(guideMenu).display !== 'none' ? guideMenu.id : link.id;
+  const previous = {...stateForPage(), scrollY:window.scrollY, focusId};
+  history.replaceState({...history.state, guideEntry:previous}, '');
+  const entry = hash.startsWith('#book-') ? {origin:activeView} : {};
+  history.pushState({guideEntry:entry}, '', hash);
+  renderRoute();
 });
-dlg.addEventListener('click',e=>{if(e.target===dlg)closeBook()});
-document.getElementById('dlgClose').onclick=closeBook;
-const route=()=>{const m=location.hash.match(/^#book-([a-z0-9-]+)$/);if(m)openBook(m[1]);else closeBook()};
-window.addEventListener('hashchange',route);route();
+
+function closeBook() {
+  if (stateForPage().origin) history.back();
+  else {
+    history.replaceState({guideEntry:{}}, '', '#books');
+    renderRoute();
+  }
+}
+
+dlg.addEventListener('cancel', event => { event.preventDefault(); closeBook(); });
+dlg.addEventListener('click', event => { if (event.target === dlg) closeBook(); });
+document.getElementById('dlgClose').addEventListener('click', closeBook);
+window.addEventListener('hashchange', () => renderRoute());
+renderRoute(false);
 
 }
 </script>
