@@ -128,6 +128,7 @@ dialog::backdrop{background:rgba(10,9,8,.6)}
     <pattern id="p-std" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#b9a487"/><path d="M0 2h8M0 6h8" stroke="#a48e70" stroke-width="1.4"/><path d="M2 0v8M6 0v8" stroke="#cdbb9f" stroke-width="1"/></pattern>
     <pattern id="p-hpv" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#4b3123"/><path d="M1 3q2-2 4 0t4 0M0 8q2-2 4 0t5 0" stroke="#5e3f2e" fill="none" stroke-width="1.2"/></pattern>
     <pattern id="p-perf" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#7e8389"/><path d="M0 6L6 0M-1 1L1 -1M5 7L7 5" stroke="#6b7076" stroke-width="1.3"/><path d="M0 0L6 6" stroke="#959aa0" stroke-width=".7"/></pattern>
+    <pattern id="p-des" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#6f5a48"/><path d="M0 10L5 0L10 10" stroke="#836b56" fill="none" stroke-width="1.6"/><path d="M0 5h10" stroke="#5f4b3b" stroke-width=".6"/></pattern>
     <linearGradient id="g-velvet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b89670"/><stop offset=".45" stop-color="#8f6c47"/><stop offset=".7" stop-color="#c4a37d"/><stop offset="1" stop-color="#7d5c3b"/></linearGradient>
     <pattern id="p-leather" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#8a4a24"/><path d="M0 5q4 2 7 0t7 1M2 12q3-2 6 0t6-1" stroke="#723c1c" fill="none" stroke-width="1"/><circle cx="10" cy="9" r=".7" fill="#a0592f"/></pattern>
     <linearGradient id="g-sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>
@@ -240,10 +241,14 @@ const fabrics=[
  {id:'standard',name:'Standard upholstery fabric',price:42.90,unit:'yd',pat:'p-std',
   about:'Our most popular choice. Hundreds of colors and textures in our sample books at the shop.',
   best:['Sofas, chairs and sectionals','Wide range of colors','Best value for most jobs'],links:[]},
- {id:'designer',name:'Designer fabrics and vinyls',price:57,unit:'yd',pat:'p-hpv',
+ {id:'designer',name:'Designer fabrics and vinyls',price:57,unit:'yd',pat:'p-des',
   about:'Our Charlotte Fabrics books: patterns, textures, velvets, leather-look and marine vinyls. Most are easy-clean performance fabrics.',
   best:['Hundreds of colors and patterns','Leather-look and marine vinyl','Easy-clean performance options'],
-  links:[['Open the sample books','#books',1],['Value fabrics','#book-value-tweed'],['Sueded Velvet','#book-sueded-velvet'],['UltraHyde vinyl','#book-ultrahyde-pro-ii'],['Marine vinyl','#book-marine-vinyl-ii']]},
+  links:[['Open the sample books','#books',1],['Value fabrics','#book-value-tweed'],['Sueded Velvet','#book-sueded-velvet'],['Marine vinyl','#book-marine-vinyl-ii']]},
+ {id:'hpvinyl',name:'High-performance vinyl (UltraHyde)',price:58,unit:'yd',pat:'p-hpv',
+  about:'Looks and feels like leather, for a lot less. Tougher than standard vinyl, ink and stain resistant, and easy to clean.',
+  best:['Leather look on a budget','Restaurant and commercial seating','Pets and spills'],
+  links:[['Open the sample book','#book-ultrahyde-pro-ii',1],['See all UltraHyde colors',CF+'/product-category/vinyl/?_material=ultrahyde']]},
  {id:'performance',name:'Performance fabric (Durables IV)',price:68.90,unit:'yd',pat:'p-perf',
   about:'Heavy-duty fabric treated to resist stains, liquid and odor. Holds up much better with dogs and kids.',
   best:['Homes with dogs','Everyday family furniture','Stain and spill resistant'],
@@ -322,7 +327,7 @@ const books=[
   desc:'The look of leather in a soft, durable, stain resistant fabric. Great for sofas, chairs and dining seats.',
   specs:[['Durability','Exceeds 100,000 double rubs'],['Finish','Stain resistant'],['Content','100% polyester'],['Cleaning','Mild soap and water']],
   pre:'v',colors:'868-buckskin,880-black,906-dune,896-desert,907-cognac,860-saddle,886-copper,869-bronze,897-chestnut,888-pueblo,884-maple,870-bark,889-beaver,871-umber,908-earth,881-coffee,887-tobacco,900-whiskey,855-hickory,890-cinnamon,861-rust,862-clove,872-pecan,873-bison,891-sable,856-chocolate,909-cocoa,898-espresso,874-walnut,857-fog,892-tusk,882-ash,875-clay,858-latte,901-bone,863-flint,910-silver,899-pebble,902-stone,893-concrete,864-slate,883-storm,865-pewter,885-smoke,859-steel,903-iron,904-mink,894-granite,876-graphite,895-steel,866-gunmetal,877-lead,878-charcoal,905-raven,867-onyx,879-ebony'},
- {id:'ultrahyde-pro-ii',name:'UltraHyde Pro II',kind:'Vinyl & leather look',price:57,dir:'2025/02/',suf:'_Large-300x300.jpg',rule:'code',cover:'2025/02/Ultrahyde-pro-ii.jpg',
+ {id:'ultrahyde-pro-ii',name:'UltraHyde Pro II',kind:'Vinyl & leather look',price:58,dir:'2025/02/',suf:'_Large-300x300.jpg',rule:'code',cover:'2025/02/Ultrahyde-pro-ii.jpg',
   desc:'High-performance vinyl that looks like real leather. Ink and stain resistant, and extremely tough.',
   specs:[['Durability','Exceeds 2,000,000 double rubs'],['Finish','Remarkable finish: ink and stain resistant'],['Content','Vinyl / polyurethane'],['Cleaning','Mild soap and water']],
   pre:'v',colors:'931-mahogany,934-pebble,933-beige,932-ivory,912-caramel,915-bourbon,917-chestnut,916-cognac,924-saddle,922-rust,920-umber,918-sienna,923-tawny,919-brandy,921-toffee,926-chocolate,925-walnut,927-espresso,929-cocoa,930-coffee,928-earth,941-onyx,943-midnight,942-raven,913-ink,914-oxford,938-gunmetal,937-graphite,936-lead,935-clay,939-olive,940-spruce'},
@@ -344,7 +349,7 @@ const chipCols=b=>b.list.filter((_,i)=>i%Math.ceil(b.list.length/8)===0).slice(0
 const bookCard=b=>`<button class="book" data-book="${b.id}">
   <div class="cover"><img src="${b.cover}" alt="${esc(b.name)} sample book" loading="lazy" onerror="this.remove()"><div class="chips">${chipCols(b).map(c=>`<span style="background:url('${c.img}') center/cover"></span>`).join('')}</div></div>
   <div class="info"><h3>${esc(b.name)}</h3><div class="meta">${b.kind} · ${b.list.length} colors · from ${money(b.price)} a yard</div><div class="go">Open the book</div></div></button>`;
-const groups=[['Fabrics, from $57 a yard',b=>b.price===57&&b.kind==='Fabric'],['Vinyls and leather looks, from $57 a yard',b=>b.price===57&&b.kind!=='Fabric'],['Performance fabric, from $68.90 a yard',b=>b.price!==57]];
+const groups=[['Fabrics, from $57 a yard',b=>b.kind==='Fabric'],['Vinyls and leather looks, from $57 a yard',b=>b.kind==='Vinyl & leather look'],['Performance fabric, from $68.90 a yard',b=>b.kind==='Performance fabric']];
 document.getElementById('bookGrid').outerHTML=groups.map(([h,f])=>`<h3 class="grp">${h}</h3><div class="books">${books.filter(f).map(bookCard).join('')}</div>`).join('')+'<div id="bookGrid" hidden></div>';
 document.getElementById('books').addEventListener('click',e=>{const t=e.target.closest('.book');if(t)openBook(t.dataset.book)});
 const dlg=document.getElementById('bookDlg');
