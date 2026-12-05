@@ -116,6 +116,9 @@ dialog::backdrop{background:rgba(10,9,8,.6)}
 .sw-btn[aria-pressed=true] .im{border-color:var(--gold)}
 .sw-btn b{font-weight:600}
 .count{font-size:14px;color:var(--soft);margin:0 0 10px}
+.cta{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:center;justify-content:space-between;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:clamp(22px,3vw,36px)}
+.ctabtn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:17px;white-space:nowrap}
+.ctabtn:hover{background:var(--gold);color:#fff}
 .grp{font:700 24px/1.15 "Cormorant Garamond",Georgia,serif;margin:30px 0 14px;padding-top:14px;border-top:1px solid var(--line)}
 .grp:first-of-type{margin-top:0;border-top:0;padding-top:0}
 </style>
@@ -138,7 +141,7 @@ dialog::backdrop{background:rgba(10,9,8,.6)}
 <header class="top band">
   <div class="wrap">
     <div class="logo">A<b>&amp;</b>J <small>UPHOLSTERY</small></div>
-    <nav><a href="#prices">Prices</a><a href="#fabrics">Fabrics</a><a href="#books">Sample books</a><a href="#yardage">How much you need</a><a href="#visit">Visit the shop</a></nav>
+    <nav><a href="#prices">Prices</a><a href="#fabrics">Fabrics</a><a href="#books">Sample books</a><a href="#quote">Get a quote</a><a href="#visit">Visit the shop</a></nav>
   </div>
 </header>
 
@@ -195,18 +198,13 @@ dialog::backdrop{background:rgba(10,9,8,.6)}
     </div>
   </dialog>
 
-  <section class="band" id="yardage" style="padding-top:0">
-    <div class="wrap split">
+  <section class="band" id="quote" style="padding-top:0">
+    <div class="wrap cta">
       <div>
-        <h2>How much fabric you need</h2>
-        <p class="lead">Typical amounts from jobs we've done. We measure your piece before ordering, so these are just to give you an idea of the total.</p>
+        <h2>Found a fabric you like?</h2>
+        <p class="lead">Send us the name and color, plus a photo of your piece, and we'll get you a quote.</p>
       </div>
-      <div class="scroll">
-        <table>
-          <thead><tr><th>Piece</th><th>Fabric</th><th>At $42.90 / yd</th></tr></thead>
-          <tbody id="yd"></tbody>
-        </table>
-      </div>
+      <a class="ctabtn" href="https://www.ajupholsteryllc.com/contact">Contact us</a>
     </div>
   </section>
 
@@ -279,7 +277,6 @@ document.getElementById('cards').innerHTML=fabrics.map(f=>{
     <div class="links">${links}</div></div></article>`;
 }).join('');
 
-const pieces=[['Dining chair (seat and back)',1.5],['Club or accent chair',6],['Ottoman',3],['Loveseat',12],['Sofa with cushions',16],['Large sectional',45]];
 const UP=CF+'/wp-content/uploads/';
 const FIRE='CA 117-E, UFAC Class 1, NFPA 260';
 const ECO='EcoFiber: stain resistance built into the yarn, fade resistant';
@@ -372,7 +369,6 @@ document.getElementById('dlgClose').onclick=closeBook;
 const route=()=>{const m=location.hash.match(/^#book-([a-z0-9-]+)$/);if(m)openBook(m[1])};
 window.addEventListener('hashchange',route);route();
 
-document.getElementById('yd').innerHTML=pieces.map(([p,y])=>`<tr><td>${p}</td><td class="n">about ${y} yd</td><td class="n">about ${money(Math.round(y*42.9))}</td></tr>`).join('');
 }
 </script>
 </body>
