@@ -3,372 +3,735 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="A&J Upholstery fabric and price guide: vinyl, upholstery fabric, performance fabric, velvet and leather, with starting prices per yard. Las Vegas, NV.">
-<title>A&J Fabric Guide</title>
+<title>Las Vegas Upholstery Fabric &amp; Price Guide | A&amp;J Upholstery</title>
+<meta name="description" content="Compare A&amp;J Upholstery's starting material prices in Las Vegas: vinyl from $23 a yard, upholstery fabric from $42.90, designer books from $57, UltraHyde from $58, Durables IV from $68.90, premium velvet from $72.90 and genuine leather from $300 a hide. Browse colors and get a quote.">
+<link rel="canonical" href="https://davidisaj.github.io/aj-fabric-guide/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="A&amp;J Upholstery">
+<meta property="og:title" content="A&amp;J Upholstery · Las Vegas Fabric &amp; Price Guide">
+<meta property="og:description" content="Browse fabric, vinyl and leather colors, compare starting material prices, and send a photo for an upholstery quote.">
+<meta property="og:url" content="https://davidisaj.github.io/aj-fabric-guide/">
+<meta property="og:image" content="https://static.wixstatic.com/media/52b0a6_fb6f3ddf18dc492db26891c1c0568141~mv2.png/v1/fill/w_1200,h_630,al_c,q_85/aj-upholstery-tufted-bed-frame.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tufted leather bed frame in the A&amp;J Upholstery shop in Las Vegas">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"A&J Upholstery LLC","url":"https://www.ajupholsteryllc.com/","telephone":"+1-747-240-2031","email":"info@ajupholsteryllc.com","address":{"@type":"PostalAddress","streetAddress":"2901 S Highland Dr, Ste 14-D","addressLocality":"Las Vegas","addressRegion":"NV","postalCode":"89109","addressCountry":"US"},"openingHours":"Mo-Sa 08:00-18:00","knowsLanguage":["en","es"]}
+</script>
 <style>
-/* VOICE everyday, a shop's own price book handed to customers
-   IDEA the fabric sample book on the shop counter: swatch strips cut to length by price
-   PICTURE a price ladder of real-looking swatch strips, longer = higher price per yard
-   COLOUR white ground, near-black ink, A&J gold accent, black header band
-   TYPE Cormorant Garamond (A&J serif wordmark) + Inter
-   LAYOUT laptop: black header, title + ladder full width, swatch cards in 3 cols, yardage table, visit band; phone: stacked */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--ink:light-dark(#151413,#f1eee9);--soft:light-dark(#5d5853,#b9b2a9);--line:light-dark(#e6e1da,#2e2b28);--card:light-dark(#faf8f5,#1b1917);--gold:light-dark(#9c7424,#d4a94f);--band:#0e0d0c;--bandink:#f4f0ea}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* A&J fabric guide. Black on white, restrained gold. One file: HTML holds every price and contact; JavaScript adds the picker and search. */
+:root{color-scheme:light;--bg:#fff;--ink:#141414;--soft:#58534d;--line:#e4dfd7;--card:#faf8f4;--gold:#b48a3a;--goldtx:#7d5c1d;--focus:#b48a3a}
 *{box-sizing:border-box;min-width:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+[hidden]{display:none!important}
+html{scroll-padding-top:12px}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;overflow-x:clip;-webkit-text-size-adjust:100%}
 a{color:inherit}
-.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1240px;margin:0 auto}
-.top{background:var(--band);color:var(--bandink);padding-block:18px;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 18px)}
-.top .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
-.logo{font:700 30px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.01em}
-.logo b{color:#d4a94f;font-weight:700}
-.logo small{font:500 13px/1 Inter,sans-serif;letter-spacing:.18em;margin-left:10px;opacity:.85}
-.top nav{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px}
-.top nav a{text-decoration:none;opacity:.9}
-.top nav a:hover{opacity:1;text-decoration:underline}
-h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.05;letter-spacing:-.01em;margin:0}
-h1{font-size:clamp(36px,5vw,52px)}
-h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:8px}
-.lead{font-size:17px;color:var(--soft);max-width:62ch;margin:12px 0 0}
-.intro{display:grid;gap:12px 48px;align-items:end;margin-bottom:28px}
-@media(min-width:900px){.intro{grid-template-columns:minmax(0,1fr) auto}}
-.key{display:flex;gap:28px;flex-wrap:wrap}
-.key div{font-size:14px;color:var(--soft)}
-.key strong{display:block;font:700 34px/1 "Cormorant Garamond",Georgia,serif;color:var(--ink);white-space:nowrap}
-.ladder{display:grid;gap:10px}
-.rung{display:grid;grid-template-columns:minmax(0,1fr) 7.5em;gap:14px;align-items:center;text-decoration:none}
-.strip{position:relative;height:56px;border-radius:3px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.25),inset 0 0 0 1px rgba(0,0,0,.08);transition:transform .2s}
-.rung:hover .strip{transform:translateX(4px)}
-.strip svg{position:absolute;inset:0;width:100%;height:100%}
-.strip span{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-weight:600;font-size:15px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.55);white-space:nowrap}
-.price{font:700 26px/1 "Cormorant Garamond",Georgia,serif;white-space:nowrap}
-.price small{display:block;font:400 13px/1.3 Inter,sans-serif;color:var(--soft)}
-.note{font-size:14px;color:var(--soft);margin-top:14px}
-.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;scroll-margin-top:16px}
-.card .sw{height:96px;position:relative}
-.card .sw svg{position:absolute;inset:0;width:100%;height:100%}
-.card .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
-.card h3{margin:0;font:700 26px/1.1 "Cormorant Garamond",Georgia,serif}
-.card .p{font-weight:600;color:var(--gold);white-space:nowrap}
-.card p{margin:0;font-size:15px}
-.card ul{margin:0;padding-left:18px;font-size:15px}
-.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
-.links a{font-size:14px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 13px;text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
-.links a:hover{border-color:var(--gold);color:var(--gold)}
-.links .main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.links .main:hover{background:var(--gold);border-color:var(--gold);color:#fff}
-.shop{font-size:14px;color:var(--soft)}
-.split{display:grid;gap:28px 56px}
-@media(min-width:900px){.split{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
-th{font-weight:600;font-size:14px;color:var(--soft)}
-td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
-.visit{background:var(--band);color:var(--bandink)}
-.visit .wrap{display:grid;gap:24px 56px}
-@media(min-width:800px){.visit .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}}
-.visit p{margin:8px 0 0;opacity:.9}
-.contact{display:grid;gap:6px;font-size:17px}
-.contact a{text-decoration:none;border-bottom:1px solid #d4a94f;justify-self:start}
-footer{font-size:13px;color:var(--soft);text-align:left}
-@media(max-width:600px){.strip{height:48px}.rung{grid-template-columns:minmax(0,1fr) 6.2em}.price{font-size:22px}.logo small{display:none}}
-@media(prefers-reduced-motion:reduce){.strip{transition:none}}
-.books{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
-.book{all:unset;cursor:pointer;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;transition:transform .2s,box-shadow .2s}
-.book:hover,.book:focus-visible{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.12);border-color:var(--gold)}
-.book .cover{aspect-ratio:4/3;background:#2a2725;position:relative;overflow:hidden}
-.book .cover img{width:100%;height:100%;object-fit:cover;display:block}
-.book .chips{position:absolute;left:0;right:0;bottom:0;display:flex;height:22%}
-.book .chips span{flex:1}
-.book .info{padding:16px 18px 18px;display:grid;gap:4px}
-.book h3{margin:0;font:700 26px/1.1 "Cormorant Garamond",Georgia,serif}
+img{max-width:100%}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:10px 14px;z-index:9}
+.skip:focus{left:8px;top:8px}
+.band{padding-block:clamp(28px,4.5vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,.serif{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-weight:700;line-height:1.08;letter-spacing:-.005em;margin:0}
+h1{font-size:clamp(34px,5.4vw,56px)}
+h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:10px}
+h3{margin:0}
+p{margin:0}
+.lead{font-size:17px;color:var(--soft);max-width:62ch;margin-top:12px}
+.note{font-size:14px;color:var(--soft);margin-top:14px;max-width:72ch}
+.btn,.btn2{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:10px 20px;border-radius:999px;font:600 15px/1.2 Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer;border:1.5px solid var(--ink)}
+.btn{background:var(--ink);color:#fff}
+.btn:hover{background:#000;box-shadow:0 0 0 2px var(--gold) inset}
+.btn2{background:#fff;color:var(--ink)}
+.btn2:hover{border-color:var(--gold)}
+.lnk{color:var(--goldtx);font-weight:600;text-underline-offset:3px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+
+/* header */
+.top{border-bottom:1px solid var(--line);padding-block:12px;padding-top:calc(env(safe-area-inset-top,0px) + 12px)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:baseline;gap:9px;text-decoration:none;white-space:nowrap}
+.logo .aj{font:700 34px/1 "Cormorant Garamond",Georgia,serif}
+.logo .aj b{color:var(--gold);font-weight:700}
+.logo .up{font:600 22px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.04em}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;align-items:center}
+.top nav a{text-decoration:none;padding:8px 0}
+.top nav a:hover{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+.top nav .btn{padding:8px 18px;min-height:40px}
+@media(max-width:560px){.top nav{width:100%;justify-content:space-between;gap:2px 12px;font-size:14px}.top nav .btn{order:-1;width:100%;margin-bottom:2px}}
+
+/* intro */
+.hero .wrap{display:grid;gap:28px 56px;align-items:center}
+@media(min-width:880px){.hero .wrap{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
+.kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--goldtx);font-weight:600;margin-bottom:10px}
+.closeup{margin:0}
+.closeup a{display:block;border-radius:6px;overflow:hidden;border:1px solid var(--line);aspect-ratio:1;max-width:360px;background:var(--card)}
+.closeup img{display:block;width:100%;height:100%;object-fit:cover}
+.closeup figcaption{font-size:13px;color:var(--soft);margin-top:8px;max-width:360px}
+.qtips{margin-top:18px;font-size:15px;color:var(--soft);max-width:60ch}
+
+/* prices */
+.explain{border-left:3px solid var(--gold);padding:4px 0 4px 16px;margin:6px 0 22px;max-width:68ch}
+.explain p{font-size:16px}
+.rates{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.rates li{border-bottom:1px solid var(--line)}
+.rate{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:baseline;padding:14px 2px;text-decoration:none}
+.rate:hover .rn{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+.rn{font-weight:600;font-size:17px;line-height:1.35;overflow-wrap:anywhere}
+.rn small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+.rp{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.rp b{font:700 26px/1 "Cormorant Garamond",Georgia,serif}
+.rp span{font-size:14px;color:var(--soft);margin-left:4px}
+.ratehead{font:600 13px/1.3 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--goldtx);margin:26px 0 6px}
+.ratehead:first-of-type{margin-top:0}
+
+/* material cards */
+.mgrp{margin-top:34px}
+.mgrp:first-of-type{margin-top:8px}
+.mgrp>h3{font:700 26px/1.15 "Cormorant Garamond",Georgia,serif;margin-bottom:6px}
+.visitbox{display:grid;gap:6px 24px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin:12px 0 18px;font-size:15px}
+@media(min-width:760px){.visitbox{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
+.visitbox strong{font-size:16px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;display:flex;flex-direction:column;padding:18px 20px 20px;gap:10px;scroll-margin-top:16px}
+.card h4{margin:0;font:700 25px/1.1 "Cormorant Garamond",Georgia,serif}
+.card .p{font-weight:600;color:var(--goldtx)}
+.card p{font-size:15px}
+.card .acts{margin-top:auto;padding-top:6px}
+.card .acts .btn,.card .acts .btn2{min-height:44px;font-size:14px;padding:8px 16px}
+
+/* books */
+.finder{display:none}
+.js .finder{display:grid;gap:10px 14px;grid-template-columns:minmax(0,1fr);align-items:end;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;margin:8px 0 18px}
+@media(min-width:760px){.js .finder{grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto}}
+.finder label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.finder input,.finder select{width:100%;font:16px Inter,system-ui,sans-serif;min-height:48px;padding:10px 12px;border:1.5px solid #bdb6ab;border-radius:6px;background:#fff;color:var(--ink)}
+.finder .btn2{min-height:48px}
+#results:empty{display:none}
+.rhead{font-size:15px;margin:0 0 12px}
+.reslist{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));list-style:none;margin:0;padding:0}
+.res{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:6px;text-decoration:none;min-height:72px}
+.res:hover{border-color:var(--gold)}
+.res .im{width:56px;height:56px}
+.res span{font-size:14px;line-height:1.35}
+.res b{font-size:15px}
+.empty{background:var(--card);border:1px dashed #bdb6ab;border-radius:8px;padding:18px}
+.empty p{margin-bottom:12px}
+.more{margin-top:14px}
+.grp{margin-top:30px}
+.grp:first-of-type{margin-top:6px}
+.grp>h3{font:700 25px/1.15 "Cormorant Garamond",Georgia,serif;margin-bottom:14px}
+.books{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.book{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;text-decoration:none;transition:border-color .15s,box-shadow .15s}
+.book:hover{border-color:var(--gold);box-shadow:0 8px 20px rgba(0,0,0,.08)}
+.book .cover{display:block;aspect-ratio:300/331;background:var(--card);position:relative}
+.book .cover img{display:block;width:100%;height:100%;object-fit:cover}
+.book .info{display:grid;gap:3px;padding:14px 16px 16px}
+.bname{font:700 24px/1.1 "Cormorant Garamond",Georgia,serif}
 .book .meta{font-size:14px;color:var(--soft)}
-.book .go{font-size:14px;font-weight:600;color:var(--gold);margin-top:6px}
-dialog{border:0;padding:0;border-radius:8px;width:min(1000px,94vw);max-height:90vh;background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.4)}
-dialog::backdrop{background:rgba(10,9,8,.6)}
-.dlg{display:grid;max-height:90vh;grid-template-rows:auto minmax(0,1fr)}
-.dhead{display:flex;gap:16px;justify-content:space-between;align-items:start;padding:20px 22px 14px;border-bottom:1px solid var(--line)}
-.dhead h3{margin:0;font:700 34px/1.05 "Cormorant Garamond",Georgia,serif}
-.dhead p{margin:6px 0 0;font-size:15px;color:var(--soft);max-width:62ch}
-.x{all:unset;cursor:pointer;font-size:26px;line-height:1;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;flex:none}
+.book .go{font-size:14px;font-weight:600;color:var(--goldtx);margin-top:4px}
+.missing{background:#fff7e6;border:1px solid #e4c78a;border-radius:6px;padding:12px 14px;margin:0 0 16px}
+
+/* image failure: keep everything else usable */
+.im,.sum-img,.cover,.ph{position:relative;overflow:hidden;background:var(--card)}
+.fail img{visibility:hidden}
+.fail::after{content:"Photo unavailable";position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:4px;font:500 12px/1.2 Inter,sans-serif;color:var(--soft);background:repeating-linear-gradient(135deg,#f4f1ec 0 8px,#fbfaf7 8px 16px)}
+
+/* dialog */
+dialog{border:0;padding:0;border-radius:10px;width:min(1060px,94vw);max-height:92vh;background:#fff;color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(12,11,10,.62)}
+.dlg{display:grid;grid-template-rows:auto minmax(0,1fr) auto;max-height:92vh}
+.dhead{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:14px 16px 12px 22px;border-bottom:1px solid var(--line)}
+.dhead h2{font-size:clamp(26px,3.2vw,34px);margin:0}
+.dhead h2:focus{outline:none}
+.dkind{font-size:13px;color:var(--soft)}
+.x{all:unset;cursor:pointer;font-size:30px;line-height:1;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;flex:none}
 .x:hover{background:var(--card)}
-.dbody{overflow:auto;padding:18px 22px 24px;display:grid;gap:20px}
-@media(min-width:820px){.dbody{grid-template-columns:minmax(0,300px) minmax(0,1fr);align-items:start}.pick{position:sticky;top:0}}
-.pick{display:grid;gap:10px}
-.pick .big{aspect-ratio:1;border-radius:6px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
-.pick .big img{width:100%;height:100%;object-fit:cover;display:block}
-.pick h4{margin:0;font:700 24px/1.1 "Cormorant Garamond",Georgia,serif}
-.pick .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-size:14px;font-weight:600}
-.pick .btn:hover{background:var(--gold);color:#fff}
-.specs{font-size:14px;width:100%}
-.specs td{padding:6px 4px;vertical-align:top}
-.specs td:first-child{color:var(--soft);white-space:nowrap;padding-right:12px}
-.swatches{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}
-.sw-btn{all:unset;cursor:pointer;display:grid;gap:4px;font-size:12px;line-height:1.25;text-align:center}
-.sw-btn .im{aspect-ratio:1;border-radius:4px;overflow:hidden;background:var(--card);border:2px solid transparent}
-.sw-btn img{width:100%;height:100%;object-fit:cover;display:block}
-.sw-btn:hover .im,.sw-btn:focus-visible .im{border-color:var(--soft)}
-.sw-btn[aria-pressed=true] .im{border-color:var(--gold)}
-.sw-btn b{font-weight:600}
-.count{font-size:14px;color:var(--soft);margin:0 0 10px}
-.cta{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:center;justify-content:space-between;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:clamp(22px,3vw,36px)}
-.ctabtn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:17px;white-space:nowrap}
-.ctabtn:hover{background:var(--gold);color:#fff}
-.grp{font:700 24px/1.15 "Cormorant Garamond",Georgia,serif;margin:30px 0 14px;padding-top:14px;border-top:1px solid var(--line)}
-.grp:first-of-type{margin-top:0;border-top:0;padding-top:0}
+.x:focus-visible{outline:3px solid var(--focus)}
+.dbody{overflow:auto;overscroll-behavior:contain;padding:18px 22px 24px;display:flex;flex-direction:column;gap:18px}
+.side{display:contents}
+.dnotice{background:#fff7e6;border:1px solid #e4c78a;border-radius:6px;padding:10px 12px;font-size:15px}
+.sum{order:1;display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 14px;align-items:center}
+.sum-img{width:72px;height:72px;border-radius:6px;border:1px solid var(--line)}
+.sum-img img{display:block;width:100%;height:100%;object-fit:cover}
+.sel-label{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--goldtx);font-weight:600}
+.sum h3{font:700 26px/1.1 "Cormorant Garamond",Georgia,serif}
+.pmeta{font-size:14px;color:var(--soft)}
+.pp{font-size:15px;font-weight:600}
+.sum-act{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:8px}
+.sum-act .btn,.sum-act .btn2{min-height:44px;font-size:14px;padding:8px 16px}
+.hint{flex-basis:100%;font-size:13px;color:var(--soft)}
+.copyout{flex-basis:100%;display:grid;gap:6px}
+.copyout textarea{width:100%;min-height:76px;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;padding:8px;border:1.5px solid #bdb6ab;border-radius:6px;resize:vertical;color:var(--ink);background:#fff}
+.copymsg{font-size:14px;font-weight:600}
+.empty-sel{grid-column:2;font-size:15px;color:var(--soft)}
+.swwrap{order:2}
+.ddesc{font-size:15px;color:var(--soft);max-width:70ch}
+.count{font-size:14px;color:var(--soft);margin:8px 0 12px}
+.swatches{display:grid;gap:12px 10px;grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}
+.sw-btn{all:unset;cursor:pointer;display:grid;gap:5px;font-size:12px;line-height:1.25;text-align:center;border-radius:6px;padding:3px}
+.sw-btn .im{display:block;aspect-ratio:1;border-radius:5px;border:3px solid transparent}
+.sw-btn img{display:block;width:100%;height:100%;object-fit:cover}
+.sw-btn:hover .im{border-color:#cfc8bc}
+.sw-btn:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
+.sw-btn[aria-pressed=true] .im{border-color:var(--ink);box-shadow:0 0 0 2px var(--gold)}
+.sw-btn[aria-pressed=true] .sw-t::before{content:"✓ ";color:var(--goldtx);font-weight:700}
+.sw-btn b{font-weight:600;font-size:13px}
+.det{order:3;border:1px solid var(--line);border-radius:8px}
+.det summary{cursor:pointer;padding:12px 14px;font-weight:600;min-height:48px;display:flex;align-items:center}
+.det>div{padding:0 14px 14px}
+.specs{width:100%;border-collapse:collapse;font-size:14px}
+.specs th,.specs td{text-align:left;vertical-align:top;padding:6px 4px;border-bottom:1px solid var(--line)}
+.specs th{color:var(--soft);font-weight:500;width:9.5em;padding-right:10px}
+.src{font-size:13px;color:var(--soft);margin-top:10px}
+.dfoot{display:flex;flex-wrap:wrap;gap:8px 10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:#fff}
+.dfoot .btn{flex:1}
+.fsel{flex-basis:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;margin:0 2px}
+#footSelTxt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fcopy{all:unset;cursor:pointer;flex:none;font-weight:600;color:var(--goldtx);text-decoration:underline;text-underline-offset:3px;min-height:36px;display:inline-flex;align-items:center;padding:0 4px}
+.fcopy:focus-visible{outline:3px solid var(--focus)}
+.dfoot .btn2{flex:none}
+@media(max-width:819px){
+  dialog{width:100%;max-width:100%;height:100%;max-height:100%;margin:0;border-radius:0}
+  .dlg{height:100%;max-height:100%}
+  .sum-act #pickQuote{display:none}
+  .dbody{padding:14px 16px 20px}
+}
+@media(min-width:820px){
+  .dbody{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);align-items:start;gap:22px 28px}
+  .dnotice{grid-column:1/-1}
+  .side{display:grid;gap:16px;position:sticky;top:0}
+  .sum{grid-template-columns:minmax(0,1fr)}
+  .sum-img{width:100%;height:auto;aspect-ratio:1}
+  .empty-sel{grid-column:auto}
+  .dfoot{display:none}
+}
+
+/* our work + visit */
+.work{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-top:12px}
+.work figure{margin:0}
+.work .ph{border-radius:8px;aspect-ratio:3/2}
+.work img{display:block;width:100%;height:100%;object-fit:cover}
+.work figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+.work figcaption strong{color:var(--ink)}
+.cta{display:grid;gap:18px 48px;border:1px solid var(--line);border-top:3px solid var(--gold);background:var(--card);border-radius:8px;padding:clamp(20px,3vw,36px)}
+@media(min-width:880px){.cta{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:center}}
+.cta ul{margin:12px 0 0;padding-left:20px;color:var(--soft)}
+.cta .acts{margin-top:0;flex-direction:column;align-items:stretch}
+.visit .wrap{display:grid;gap:22px 56px;border-top:1px solid var(--line);padding-top:clamp(24px,3vw,40px)}
+@media(min-width:800px){.visit .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.contact{display:grid;gap:8px;font-size:17px;font-style:normal}
+.contact a{justify-self:start;text-decoration-color:var(--gold);text-underline-offset:4px}
+footer{font-size:13px;color:var(--soft);border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <pattern id="p-vinyl" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#2f2d2b"/><circle cx="1.5" cy="2" r=".6" fill="#4a4744"/><circle cx="4.5" cy="4.8" r=".5" fill="#3d3a37"/></pattern>
-    <pattern id="p-std" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#b9a487"/><path d="M0 2h8M0 6h8" stroke="#a48e70" stroke-width="1.4"/><path d="M2 0v8M6 0v8" stroke="#cdbb9f" stroke-width="1"/></pattern>
-    <pattern id="p-hpv" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#4b3123"/><path d="M1 3q2-2 4 0t4 0M0 8q2-2 4 0t5 0" stroke="#5e3f2e" fill="none" stroke-width="1.2"/></pattern>
-    <pattern id="p-perf" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#7e8389"/><path d="M0 6L6 0M-1 1L1 -1M5 7L7 5" stroke="#6b7076" stroke-width="1.3"/><path d="M0 0L6 6" stroke="#959aa0" stroke-width=".7"/></pattern>
-    <pattern id="p-des" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#6f5a48"/><path d="M0 10L5 0L10 10" stroke="#836b56" fill="none" stroke-width="1.6"/><path d="M0 5h10" stroke="#5f4b3b" stroke-width=".6"/></pattern>
-    <linearGradient id="g-velvet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b89670"/><stop offset=".45" stop-color="#8f6c47"/><stop offset=".7" stop-color="#c4a37d"/><stop offset="1" stop-color="#7d5c3b"/></linearGradient>
-    <pattern id="p-leather" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#8a4a24"/><path d="M0 5q4 2 7 0t7 1M2 12q3-2 6 0t6-1" stroke="#723c1c" fill="none" stroke-width="1"/><circle cx="10" cy="9" r=".7" fill="#a0592f"/></pattern>
-    <linearGradient id="g-sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>
-  </defs>
-</svg>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="top band">
   <div class="wrap">
-    <div class="logo">A<b>&amp;</b>J <small>UPHOLSTERY</small></div>
-    <nav><a href="#prices">Prices</a><a href="#fabrics">Fabrics</a><a href="#books">Sample books</a><a href="#quote">Get a quote</a><a href="#visit">Visit the shop</a></nav>
+    <a class="logo" href="https://www.ajupholsteryllc.com/" aria-label="A&amp;J Upholstery home"><span class="aj">A<b>&amp;</b>J</span><span class="up">Upholstery</span></a>
+    <nav aria-label="Guide sections"><a href="#prices">Prices</a><a href="#fabrics">Materials</a><a href="#books">Sample books</a><a href="#visit">Visit</a><a class="btn" href="https://form.typeform.com/to/lQnDheKb#source=fabric_guide">Get a quote</a></nav>
   </div>
 </header>
 
-<main>
-  <section class="band" id="prices">
+<main id="main">
+  <section class="band hero" id="top">
     <div class="wrap">
-      <div class="intro">
-        <div>
-          <h1>Fabric &amp; price guide</h1>
-          <p class="lead">Every fabric we work with, from lowest to highest starting price. Tap any one to see the colors and details.</p>
+      <div>
+        <p class="kicker">Las Vegas fabric &amp; price guide</p>
+        <h1>Choose your fabric, vinyl or leather</h1>
+        <p class="lead">Explore fabric, vinyl and leather for your upholstery project. Browse colors, compare starting material prices, or send a photo and we’ll help you choose.</p>
+        <div class="acts">
+          <a class="btn" href="#books">Browse fabric colors</a>
+          <a class="btn2" href="https://form.typeform.com/to/lQnDheKb#source=fabric_guide">Get an upholstery quote</a>
         </div>
-        <div class="key">
-          <div><strong>$23</strong>lowest, per yard</div>
-          <div><strong>$42.90</strong>most popular, per yard</div>
-        </div>
+        <p class="qtips">For a quote, send a photo of the whole piece, a close-up of any wear, how many pieces you have and measurements if you have them. For commercial seating, include the site and your target installation date. A fabric code is optional.</p>
       </div>
-      <div class="ladder" id="ladder"></div>
-      <p class="note">Prices are starting prices. The final price depends on the exact fabric and color you choose, and sales tax applies to materials.</p>
+      <figure class="closeup">
+        <a href="#book-durables-iv/D3182" data-book="durables-iv" data-code="D3182"><span class="ph" style="display:block;height:100%"><img src="https://www.charlottefabrics.com/wp-content/uploads/2023/12/D3182-Pewter_Large-v1-300x300.jpg" width="300" height="300" alt="Close-up of Durables IV performance fabric in Pewter, code D3182" decoding="async"></span></a>
+        <figcaption>Actual material close-up: Durables IV in Pewter, D3182, by Charlotte Fabrics. Screens change colors, so confirm color and texture against the physical sample.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band" id="prices" style="padding-top:0">
+    <div class="wrap">
+      <h2>Starting material prices</h2>
+      <div class="explain"><p>Prices shown are for material. We estimate the quantity and upholstery labor for your piece. Send a photo and tell us how many pieces you have. You can choose your fabric later.</p></div>
+      <p class="ratehead">Priced by the yard</p>
+      <ul class="rates">
+        <li><a class="rate" href="#vinyl"><span class="rn">Vinyl<small>In-shop selection</small></span><span class="rp"><b data-price="vinyl">$23</b><span>per yard</span></span></a></li>
+        <li><a class="rate" href="#standard"><span class="rn">Standard upholstery fabric<small>In-shop selection</small></span><span class="rp"><b data-price="standard">$42.90</b><span>per yard</span></span></a></li>
+        <li><a class="rate" href="#designer"><span class="rn">Designer fabrics and vinyls<small>Online designer books</small></span><span class="rp"><b data-price="designer">$57</b><span>per yard</span></span></a></li>
+        <li><a class="rate" href="#hpvinyl"><span class="rn">High-performance vinyl (UltraHyde)<small>UltraHyde Pro II book</small></span><span class="rp"><b data-price="hpvinyl">$58</b><span>per yard</span></span></a></li>
+        <li><a class="rate" href="#performance"><span class="rn">Performance fabric (Durables IV)<small>Durables IV book</small></span><span class="rp"><b data-price="performance">$68.90</b><span>per yard</span></span></a></li>
+        <li><a class="rate" href="#velvet"><span class="rn">Premium velvet<small>In-shop selection</small></span><span class="rp"><b data-price="velvet">$72.90</b><span>per yard</span></span></a></li>
+      </ul>
+      <p class="ratehead">Priced by the hide</p>
+      <ul class="rates">
+        <li><a class="rate" href="#leather"><span class="rn">Genuine leather<small>In-shop selection</small></span><span class="rp"><b data-price="leather">$300</b><span>per hide</span></span></a></li>
+      </ul>
+      <p class="note">These are starting prices. The final price depends on the exact fabric and color you choose, and sales tax applies to materials.</p>
     </div>
   </section>
 
   <section class="band" id="fabrics" style="padding-top:0">
     <div class="wrap">
-      <h2>The fabrics</h2>
-      <p class="lead" style="margin:0 0 24px">Samples for every option below are at our shop. The links let you browse colors from home.</p>
-      <div class="grid" id="cards"></div>
+      <h2>Materials</h2>
+      <p class="lead" style="margin:0">Some materials are chosen from sample books in our shop. Others you can browse color by color right here.</p>
+
+      <div class="mgrp">
+        <h3>Choose in our shop</h3>
+        <div class="visitbox">
+          <div><strong>Call <a href="tel:+17472402031">(747) 240-2031</a> to arrange a sample appointment.</strong><br>Fabric selection is by appointment. Feel the physical sample to confirm the color and texture before you decide. Se habla español.</div>
+          <div>Mon–Sat, 8 AM–6 PM<br>2901 S Highland Dr, Ste 14-D, Las Vegas, NV 89109<br><a class="lnk" href="https://www.google.com/maps/search/?api=1&amp;query=2901%20S%20Highland%20Dr%20Ste%2014-D%20Las%20Vegas%20NV%2089109" target="_blank" rel="noopener">Directions to Ste 14-D</a></div>
+        </div>
+        <div class="grid">
+          <article class="card" id="vinyl"><h4>Vinyl</h4><div class="p">Starting at <span data-price="vinyl">$23</span> per yard</div><p>Our in-shop vinyl selection, often chosen for dining chairs, barstools and kitchen seating. Ask us about care for the sample you pick.</p><div class="acts"><a class="btn" href="tel:+17472402031">Arrange a sample visit</a></div></article>
+          <article class="card" id="standard"><h4>Standard upholstery fabric</h4><div class="p">Starting at <span data-price="standard">$42.90</span> per yard</div><p>Our in-shop selection of upholstery fabrics in many colors and textures for sofas, chairs and sectionals.</p><div class="acts"><a class="btn" href="tel:+17472402031">Arrange a sample visit</a></div></article>
+          <article class="card" id="velvet"><h4>Premium velvet</h4><div class="p">Starting at <span data-price="velvet">$72.90</span> per yard</div><p>Heavier velvets from our in-shop books. This is separate from the Sueded Velvet online book, which starts at <span data-price="designer">$57</span> per yard.</p><div class="acts"><a class="btn" href="tel:+17472402031">Arrange a sample visit</a></div></article>
+          <article class="card" id="leather"><h4>Genuine leather</h4><div class="p">Starting at <span data-price="leather">$300</span> per hide</div><p>Real leather, priced by the hide. We work out how many hides your piece needs when we estimate it.</p><div class="acts"><a class="btn" href="tel:+17472402031">Arrange a sample visit</a></div></article>
+        </div>
+      </div>
+
+      <div class="mgrp">
+        <h3>Browse online</h3>
+        <div class="grid">
+          <article class="card" id="designer"><h4>Designer fabrics and vinyls</h4><div class="p">Starting at <span data-price="designer">$57</span> per yard</div><p>Charlotte Fabrics designer books: stripes, tweeds, plaids, boucle, chenille, Sueded Velvet, leather looks and Marine Vinyl II. Open any color to see its own specifications.</p><div class="acts"><a class="btn" href="#books" data-filter="designer">Browse the online designer books</a></div></article>
+          <article class="card" id="hpvinyl"><h4>High-performance vinyl (UltraHyde)</h4><div class="p">Starting at <span data-price="hpvinyl">$58</span> per yard</div><p>Leather-look vinyl. Charlotte lists every UltraHyde Pro II color with an ink- and stain-resistant finish.</p><div class="acts"><a class="btn" href="#book-ultrahyde-pro-ii" data-book="ultrahyde-pro-ii">Open UltraHyde Pro II</a></div></article>
+          <article class="card" id="performance"><h4>Performance fabric (Durables IV)</h4><div class="p">Starting at <span data-price="performance">$68.90</span> per yard</div><p>Charlotte’s Lifeguard finish on every Durables IV color repels liquid, stain, soil and odor. Content and durability differ by color.</p><div class="acts"><a class="btn" href="#book-durables-iv" data-book="durables-iv">Open Durables IV</a></div></article>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="band" id="books" style="padding-top:0">
     <div class="wrap">
-      <h2>Sample books</h2>
-      <p class="lead" style="margin:0 0 24px">Open a book to see every color, the specs and how it holds up. Tap a color to see it up close.</p>
-      <div class="books" id="bookGrid"></div>
-      <p class="note">Want something else? We carry the full Charlotte Fabrics line. <a href="https://www.charlottefabrics.com/product-category/samplebooks/" target="_blank" rel="noopener">Browse all their sample books</a> and send us the name of the one you like.</p>
+      <h2 id="booksTitle" tabindex="-1">Online sample books</h2>
+      <p class="lead" style="margin:0 0 6px">13 Charlotte Fabrics books you can browse color by color. Open a book, tap a color, then quote it or send it to us.</p>
+      <p class="missing" id="missing" role="status" hidden></p>
+      <div class="finder" role="search">
+        <div><label for="q">Search colors, books or codes</label><input id="q" type="search" placeholder="Try navy, Fog or D3182" autocomplete="off" spellcheck="false"></div>
+        <div><label for="mat">Material</label><select id="mat"><option value="">All materials</option><option value="Fabric">Fabrics</option><option value="Vinyl &amp; leather look">Vinyls and leather looks</option><option value="Performance fabric">Performance fabric</option></select></div>
+        <button class="btn2" id="clr" type="button">Clear filters</button>
+      </div>
+      <div id="results" aria-live="polite"></div>
+      <div id="bookGroups">
+<section class="grp" data-kind="Fabric"><h3>Fabrics, from <span data-price="designer">$57</span> a yard</h3><div class="books">
+<a class="book" href="#book-value-stripes" data-book="value-stripes"><span class="cover"><img src="https://www.charlottefabrics.com/wp-content/uploads/2026/02/Value-Stripes.jpg" width="300" height="331" alt="Value Stripes sample book" loading="lazy" decoding="async"></span><span class="info"><span class="bname">Value Stripes</span><span class="meta">Fabric · <span data-count="value-stripes">31</span> colors · from <span data-price="designer">$57</span> a yard</span><span class="go">Open the book</span></span></a>
+<a class="book" href="#book-value-tweed" data-book="value-tweed"><span class="cover"><img src="https://www.charlottefabrics.com/wp-content/uploads/2026/02/Value-Tweed.jpg" width="300" height="331" alt="Value Tweed sample book" loading="lazy" decoding="async"></span><span class="info"><span class="bname">Value Tweed</span><span class="meta">Fabric · <span data-count="value-tweed">32</span> colors · from <span data-price="designer">$57</span> a yard</span><span class="go">Open the book</span></span></a>
+<a class="book" href="#book-value-plaids" data-book="value-plaids"><span class="cover"><img src="https://www.charlottefabrics.com/wp-content/uploads/2026/02/Value-Plaids.jpg" width="300" height="331" alt="Value Plaids sample book" loading="lazy" decoding="async"></span><span class="info"><span class="bname">Value Plaids</span><span class="meta">Fabric · <span data-count="value-plaids">37</span> colors · from <span data-price="designer">$57</span> a yard</span><span class="go">Open the book</span></span></a>
+<a class="book" href="#book-value-boucle" data-book="value-boucle"><span class="cover"><img src="https://www.charlottefabrics.com/wp-content/uploads/2026/02/Value-Boucle.jpg" width="300" height="331" alt="Value Boucle sample book" loading="lazy" decoding="async"></span><span class="info"><span class="bname">Value Boucle</span><span class="meta">Fabric · <span data-count="value-boucle">26</span> colors · from <span data-price="designer">$57</span> a yard</span><span class="go">Open the book</span></span></a>
+<a class="book" href="#book-value-modern" data-book="value-modern"><span class="cover"><img src="https://www.charlottefabrics.com/wp-content/uploads/2026/02/Value-Modern.jpg" width="300" height="331" alt="Value Modern sample book" loading="lazy" decoding="async"></span><span class="info"><span class="bname">Value Modern</span><span class="meta">Fabric · <span data-count="value-modern">35</span> colors · from <span data-price="designer">$57</span> a yard</span><span class="go">Open the book</span></span></a>
+<a class="book" href="#book-value-chenille" data-book="value-chenille"><span class="cover"><img src="https://www.charlottefabrics.com/wp-content/uploads/2026/02/Value-Chenille.jpg" width="300" height="331" alt="Value Chenille sample book" loading="lazy" decoding="async"></span><span class="info"><span class="bname">Value Chenille</span><span class="meta">Fabric · <span data-count="value-chenille">26</span> colors · from <span data-price="designer">$57</span> a yard</span><span class="go">Open the book</span></span></a>
+<a class="book" href="#book-value-classics" data-book="value-classics"><span class="cover"><img src="https://www.charlottefabrics.com/wp-content/uploads/2026/02/Value-Classics.jpg" width="300" height="331" alt="Value Classics sample book" loading="lazy" decoding="async"></span><span class="info"><span class="bname">Value Classics</span><span class="meta">Fabric · <span data-count="value-classics">38</span> colors · from <span data-price="designer">$57</span> a yard</span><span class="go">Open the book</span></span></a>
+<a class="book" href="#book-sueded-velvet" data-book="sueded-velvet"><span class="cover"><img src="https://www.charlottefabrics.com/wp-content/uploads/2024/06/Sueded-Velvet-Summer-2024.jpg" width="300" height="331" alt="Sueded Velvet sample book" loading="lazy" decoding="async"></span><span class="info"><span class="bname">Sueded Velvet</span><span class="meta">Fabric · <span data-count="sueded-velvet">32</span> colors · from <span data-price="designer">$57</span> a yard</span><span class="go">Open the book</span></span></a>
+<a class="book" href="#book-goldenrod" data-book="goldenrod"><span class="cover"><img src="https://www.charlottefabrics.com/wp-content/uploads/2025/09/Goldenrod-Book-Page-1.jpg" width="300" height="331" alt="Goldenrod sample book" loading="lazy" decoding="async"></span><span class="info"><span class="bname">Goldenrod</span><span class="meta">Fabric · <span data-count="goldenrod">57</span> colors · from <span data-price="designer">$57</span> a yard</span><span class="go">Open the book</span></span></a>
+</div></section>
+<section class="grp" data-kind="Vinyl &amp; leather look"><h3>Vinyls and leather looks, from <span data-price="designer">$57</span> a yard</h3><div class="books">
+<a class="book" href="#book-leather-looks" data-book="leather-looks"><span class="cover"><img src="https://www.charlottefabrics.com/wp-content/uploads/2024/02/Leather-looks.jpg" width="300" height="331" alt="Leather Looks sample book" loading="lazy" decoding="async"></span><span class="info"><span class="bname">Leather Looks</span><span class="meta">Vinyl &amp; leather look · <span data-count="leather-looks">56</span> colors · from <span data-price="designer">$57</span> a yard</span><span class="go">Open the book</span></span></a>
+<a class="book" href="#book-ultrahyde-pro-ii" data-book="ultrahyde-pro-ii"><span class="cover"><img src="https://www.charlottefabrics.com/wp-content/uploads/2025/02/Ultrahyde-pro-ii.jpg" width="300" height="331" alt="UltraHyde Pro II sample book" loading="lazy" decoding="async"></span><span class="info"><span class="bname">UltraHyde Pro II</span><span class="meta">Vinyl &amp; leather look · <span data-count="ultrahyde-pro-ii">32</span> colors · from <span data-price="hpvinyl">$58</span> a yard</span><span class="go">Open the book</span></span></a>
+<a class="book" href="#book-marine-vinyl-ii" data-book="marine-vinyl-ii"><span class="cover"><img src="https://www.charlottefabrics.com/wp-content/uploads/2025/09/Marine-Vinyl-II-Book-Page-1.jpg" width="300" height="331" alt="Marine Vinyl II sample book" loading="lazy" decoding="async"></span><span class="info"><span class="bname">Marine Vinyl II</span><span class="meta">Vinyl &amp; leather look · <span data-count="marine-vinyl-ii">76</span> colors · from <span data-price="designer">$57</span> a yard</span><span class="go">Open the book</span></span></a>
+</div></section>
+<section class="grp" data-kind="Performance fabric"><h3>Performance fabric, from <span data-price="performance">$68.90</span> a yard</h3><div class="books">
+<a class="book" href="#book-durables-iv" data-book="durables-iv"><span class="cover"><img src="https://www.charlottefabrics.com/wp-content/uploads/2023/12/D3182-Pewter_Large-v1-300x300.jpg" width="300" height="300" alt="Durables IV sample book" loading="lazy" decoding="async"></span><span class="info"><span class="bname">Durables IV</span><span class="meta">Performance fabric · <span data-count="durables-iv">100</span> colors · from <span data-price="performance">$68.90</span> a yard</span><span class="go">Open the book</span></span></a>
+</div></section>
+<noscript><p class="note">Browse each book on Charlotte Fabrics: <a href="https://www.charlottefabrics.com/product-category/samplebooks/value-stripes/">Value Stripes</a> · <a href="https://www.charlottefabrics.com/product-category/samplebooks/value-tweed/">Value Tweed</a> · <a href="https://www.charlottefabrics.com/product-category/samplebooks/value-plaids/">Value Plaids</a> · <a href="https://www.charlottefabrics.com/product-category/samplebooks/value-boucle/">Value Boucle</a> · <a href="https://www.charlottefabrics.com/product-category/samplebooks/value-modern/">Value Modern</a> · <a href="https://www.charlottefabrics.com/product-category/samplebooks/value-chenille/">Value Chenille</a> · <a href="https://www.charlottefabrics.com/product-category/samplebooks/value-classics/">Value Classics</a> · <a href="https://www.charlottefabrics.com/product-category/samplebooks/sueded-velvet/">Sueded Velvet</a> · <a href="https://www.charlottefabrics.com/product-category/samplebooks/goldenrod/">Goldenrod</a> · <a href="https://www.charlottefabrics.com/product-category/samplebooks/leather-looks/">Leather Looks</a> · <a href="https://www.charlottefabrics.com/product-category/samplebooks/ultrahyde-pro-ii/">UltraHyde Pro II</a> · <a href="https://www.charlottefabrics.com/product-category/samplebooks/marine-vinyl-ii/">Marine Vinyl II</a> · <a href="https://www.charlottefabrics.com/product-category/samplebooks/durables-iv/">Durables IV</a></p></noscript>
+      </div>
+      <p class="note">Looking for another Charlotte Fabrics book? <a href="https://www.charlottefabrics.com/product-category/samplebooks/" target="_blank" rel="noopener">Browse their sample books</a> and send us the book name and color code. We’ll confirm the price.</p>
     </div>
   </section>
-
-  <dialog id="bookDlg" aria-labelledby="dlgTitle">
-    <div class="dlg">
-      <div class="dhead">
-        <div><h3 id="dlgTitle"></h3><p id="dlgDesc"></p></div>
-        <button class="x" id="dlgClose" aria-label="Close">&times;</button>
-      </div>
-      <div class="dbody">
-        <div class="pick">
-          <div class="big"><img id="pickImg" alt=""></div>
-          <h4 id="pickName"></h4>
-          <a class="btn" id="pickLink" href="#" target="_blank" rel="noopener">See this color on Charlotte Fabrics</a>
-          <table class="specs"><tbody id="dlgSpecs"></tbody></table>
-        </div>
-        <div><p class="count" id="dlgCount"></p><div class="swatches" id="dlgSw"></div></div>
-      </div>
-    </div>
-  </dialog>
 
   <section class="band" id="quote" style="padding-top:0">
     <div class="wrap cta">
       <div>
-        <h2>Found a fabric you like?</h2>
-        <p class="lead">Send us the name and color, plus a photo of your piece, and we'll get you a quote.</p>
+        <h2>Get an upholstery quote</h2>
+        <p class="lead" style="margin-top:4px">You don’t need to pick fabric first. Send us:</p>
+        <ul>
+          <li>A photo of the whole piece and a close-up of any wear</li>
+          <li>How many pieces you have, and measurements if you have them</li>
+          <li>For commercial seating, the site and your target installation date</li>
+          <li>A fabric book and color code, if you’ve chosen one (optional)</li>
+        </ul>
       </div>
-      <a class="ctabtn" href="https://www.ajupholsteryllc.com/contact">Contact us</a>
+      <div class="acts">
+        <a class="btn" href="https://form.typeform.com/to/lQnDheKb#source=fabric_guide">Get an upholstery quote</a>
+        <a class="btn2" href="https://www.ajupholsteryllc.com/contact">Contact us or upload files</a>
+        <p class="note" style="margin:0">Already texting or emailing us? Reply in the same conversation.</p>
+      </div>
     </div>
   </section>
 
-  <section class="band visit" id="visit">
+  <section class="band" id="work" style="padding-top:0">
+    <div class="wrap">
+      <h2>Our work</h2>
+      <p class="lead" style="margin:0">A&amp;J Upholstery serves Las Vegas homes, restaurants, hotels and casinos.</p>
+      <div class="work">
+        <figure><span class="ph" style="display:block"><img src="https://static.wixstatic.com/media/52b0a6_fe56beca29f44fc9a62c48ec75b99485~mv2.png/v1/fill/w_720,h_480,al_c,q_80/golden-steer-las-vegas.jpg" width="720" height="480" alt="Golden Steer dining room in Las Vegas with red tufted chairs and booths" loading="lazy" decoding="async"></span><figcaption><strong>Commercial: Golden Steer, Las Vegas.</strong> Custom seating fabrication for a restaurant client.</figcaption></figure>
+        <figure><span class="ph" style="display:block"><img src="https://static.wixstatic.com/media/52b0a6_fb6f3ddf18dc492db26891c1c0568141~mv2.png/v1/fill/w_720,h_480,al_c,q_80/tufted-leather-bed-frame.jpg" width="720" height="480" alt="Cream tufted leather bed frame in the A&amp;J Upholstery shop" loading="lazy" decoding="async"></span><figcaption><strong>Residential: tufted leather bed frame.</strong> Photographed in our Las Vegas shop.</figcaption></figure>
+      </div>
+      <p class="note"><a class="lnk" href="https://www.ajupholsteryllc.com/portfolio">See more in our portfolio</a></p>
+    </div>
+  </section>
+
+  <section class="band visit" id="visit" style="padding-top:0">
     <div class="wrap">
       <div>
-        <h2>See them in person</h2>
-        <p>Colors look different on a screen. Come feel the samples at our shop, or send us a photo of your piece and we'll quote it.</p>
+        <h2>Visit the shop</h2>
+        <p class="lead" style="margin-top:6px">Fabric selection is by appointment. Colors look different on a screen, so come feel the samples, or send a photo of your piece and we’ll quote it. Se habla español.</p>
+        <p class="note"><a class="lnk" href="https://www.ajupholsteryllc.com/howitworks">How our process works</a></p>
       </div>
-      <div class="contact">
-        <span>2901 S Highland Dr, Ste 14-D, Las Vegas, NV 89109</span>
-        <span>Monday to Saturday, 8 AM to 6 PM</span>
+      <address class="contact">
+        <span>2901 S Highland Dr, Ste 14-D<br>Las Vegas, NV 89109</span>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=2901%20S%20Highland%20Dr%20Ste%2014-D%20Las%20Vegas%20NV%2089109" target="_blank" rel="noopener">Directions</a>
+        <span>Mon–Sat, 8 AM–6 PM</span>
         <a href="tel:+17472402031">(747) 240-2031</a>
         <a href="mailto:info@ajupholsteryllc.com">info@ajupholsteryllc.com</a>
-        <a href="https://ajupholsteryllc.com">ajupholsteryllc.com</a>
-      </div>
+        <a href="https://www.ajupholsteryllc.com/">ajupholsteryllc.com</a>
+      </address>
     </div>
   </section>
 </main>
 
 <footer class="band" style="padding-block:20px">
-  <div class="wrap">A&amp;J Upholstery LLC · Las Vegas · Residential and commercial upholstery</div>
+  <div class="wrap">A&amp;J Upholstery LLC · Las Vegas · Residential and commercial upholstery. Fabric photos and specifications courtesy of Charlotte Fabrics.</div>
 </footer>
+
+<dialog id="bookDlg" aria-labelledby="dlgTitle">
+  <div class="dlg">
+    <div class="dhead">
+      <div><p class="dkind" id="dlgKind"></p><h2 id="dlgTitle" tabindex="-1"></h2></div>
+      <button class="x" id="dlgClose" type="button" aria-label="Close">&times;</button>
+    </div>
+    <div class="dbody" id="dlgBody">
+      <p class="dnotice" id="dlgNotice" role="status" hidden></p>
+      <div class="side">
+        <div class="sum" id="sum">
+          <div class="sum-img" id="pickBox"><img id="pickImg" width="300" height="300" alt=""></div>
+          <div class="sum-txt" id="sumTxt">
+            <p class="sel-label">Selected color</p>
+            <h3 id="pickName"></h3>
+            <p class="pmeta" id="pickMeta"></p>
+            <p class="pp" id="pickPrice"></p>
+          </div>
+          <p class="empty-sel" id="emptySel">Tap a color below to select it.</p>
+          <div class="sum-act" id="sumAct">
+            <a class="btn" id="pickQuote" href="https://form.typeform.com/to/lQnDheKb#source=fabric_guide">Quote my piece in this fabric</a>
+            <button class="btn2" id="copyBtn" type="button">Copy color details</button>
+            <button class="btn2" id="shareBtn" type="button" hidden>Share</button>
+            <a class="lnk" id="pickLink" href="#" target="_blank" rel="noopener">Manufacturer details</a>
+            <p class="hint">Already texting or emailing us? Copy this color and reply in the same conversation.</p>
+            <div class="copyout" id="copyOut" hidden><p class="copymsg" id="copyMsg" role="status"></p><label class="hint" for="copyText">Color details and link</label><textarea id="copyText" readonly rows="3"></textarea></div>
+          </div>
+        </div>
+        <details class="det" id="det"><summary>Fabric details</summary><div id="detBody"></div></details>
+      </div>
+      <div class="swwrap">
+        <p class="ddesc" id="dlgDesc"></p>
+        <p class="count" id="dlgCount"></p>
+        <div class="swatches" id="dlgSw" role="group" aria-label="Colors in this book"></div>
+      </div>
+    </div>
+    <div class="dfoot">
+      <p class="fsel" id="footSel" hidden><span id="footSelTxt" aria-live="polite"></span><button class="fcopy" id="footCopy" type="button">Copy color details</button></p>
+      <button class="btn2" id="footClose" type="button">Close</button>
+      <a class="btn" id="footQuote" href="https://form.typeform.com/to/lQnDheKb#source=fabric_guide">Get an upholstery quote</a>
+    </div>
+  </div>
+</dialog>
 
 <script>
 {
-const CF='https://www.charlottefabrics.com';
-const fabrics=[
- {id:'vinyl',name:'Vinyl',price:23,unit:'yd',pat:'p-vinyl',
-  about:'Wipe-clean and budget friendly. A great fit for dining chairs, barstools and kitchen seating.',
-  best:['Dining chairs and barstools','Kids and high-traffic spots','Easy cleanup'],links:[]},
- {id:'standard',name:'Standard upholstery fabric',price:42.90,unit:'yd',pat:'p-std',
-  about:'Our most popular choice. Hundreds of colors and textures in our sample books at the shop.',
-  best:['Sofas, chairs and sectionals','Wide range of colors','Best value for most jobs'],links:[]},
- {id:'designer',name:'Designer fabrics and vinyls',price:57,unit:'yd',pat:'p-des',
-  about:'Our Charlotte Fabrics books: patterns, textures, velvets, leather-look and marine vinyls. Most are easy-clean performance fabrics.',
-  best:['Hundreds of colors and patterns','Leather-look and marine vinyl','Easy-clean performance options'],
-  links:[['Open the sample books','#books',1],['Value fabrics','#book-value-tweed'],['Sueded Velvet','#book-sueded-velvet'],['Marine vinyl','#book-marine-vinyl-ii']]},
- {id:'hpvinyl',name:'High-performance vinyl (UltraHyde)',price:58,unit:'yd',pat:'p-hpv',
-  about:'Looks and feels like leather, for a lot less. Tougher than standard vinyl, ink and stain resistant, and easy to clean.',
-  best:['Leather look on a budget','Restaurant and commercial seating','Pets and spills'],
-  links:[['Open the sample book','#book-ultrahyde-pro-ii',1],['See all UltraHyde colors',CF+'/product-category/vinyl/?_material=ultrahyde']]},
- {id:'performance',name:'Performance fabric (Durables IV)',price:68.90,unit:'yd',pat:'p-perf',
-  about:'Heavy-duty fabric treated to resist stains, liquid and odor. Holds up much better with dogs and kids.',
-  best:['Homes with dogs','Everyday family furniture','Stain and spill resistant'],
-  links:[['Open the sample book','#book-durables-iv',1],['Pewter',CF+'/shop/d3182-pewter/'],['Ash',CF+'/shop/d3142-ash/']]},
- {id:'velvet',name:'Premium velvet',price:72.90,unit:'yd',pat:'g-velvet',
-  about:'Heavier, richer velvets for tufted chairs, headboards and statement pieces. Ask to see these samples at the shop.',
-  best:['Tufted and accent chairs','Headboards and pillows','Rich, luxury look'],links:[]},
- {id:'leather',name:'Genuine leather',price:300,unit:'hide',perYd:120,pat:'p-leather',
-  about:'Real leather hides. About 2.5 yards of coverage per hide, so roughly $120 per yard.',
-  best:['Sofas and club chairs','Ages beautifully','Premium, long-lasting'],links:[]}
-];
+/* ---------- Approved A&J customer prices: the only place to change a rate ---------- */
+const PRICES={
+  vinyl:{name:'Vinyl',amt:23,unit:'yard'},
+  standard:{name:'Standard upholstery fabric',amt:42.90,unit:'yard'},
+  designer:{name:'Designer fabrics and vinyls',amt:57,unit:'yard'},
+  hpvinyl:{name:'High-performance vinyl (UltraHyde)',amt:58,unit:'yard'},
+  performance:{name:'Performance fabric (Durables IV)',amt:68.90,unit:'yard'},
+  velvet:{name:'Premium velvet',amt:72.90,unit:'yard'},
+  leather:{name:'Genuine leather',amt:300,unit:'hide'}
+};
+const FORM='https://form.typeform.com/to/lQnDheKb';
+const CANON='https://davidisaj.github.io/aj-fabric-guide/';
+const CF='https://www.charlottefabrics.com',UP=CF+'/wp-content/uploads/';
 const money=v=>'$'+(Number.isInteger(v)?v:v.toFixed(2));
-const perYd=f=>f.perYd||f.price;
-const max=Math.max(...fabrics.map(perYd));
-const sw=(pat)=>`<svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#${pat})"/><rect width="100%" height="100%" fill="url(#g-sheen)"/></svg>`;
 
-document.getElementById('ladder').innerHTML=fabrics.map(f=>{
-  const w=Math.max(28,perYd(f)/max*100);
-  const sub=f.unit==='hide'?'per hide':'per yard';
-  return `<a class="rung" href="#${f.id}"><div class="strip" style="width:${w}%">${sw(f.pat)}<span>${f.name.replace(/ \(.*\)/,'')}</span></div><div class="price">${money(f.price)}<small>${sub}</small></div></a>`;
-}).join('');
-
-document.getElementById('cards').innerHTML=fabrics.map(f=>{
-  const links=f.links.length?f.links.map(([t,u,m])=>`<a class="${m?'main':''}" href="${u}"${u[0]==='#'?'':' target="_blank" rel="noopener"'}>${t}</a>`).join(''):`<span class="shop">Samples available at our shop</span>`;
-  return `<article class="card" id="${f.id}"><div class="sw">${sw(f.pat)}</div><div class="body">
-    <h3>${f.name}</h3><div class="p">Starting at ${money(f.price)} per ${f.unit}</div>
-    <p>${f.about}</p><ul>${f.best.map(b=>`<li>${b}</li>`).join('')}</ul>
-    <div class="links">${links}</div></div></article>`;
-}).join('');
-
-const UP=CF+'/wp-content/uploads/';
-const FIRE='CA 117-E, UFAC Class 1, NFPA 260';
-const ECO='EcoFiber: stain resistance built into the yarn, fade resistant';
-const EASY='Mild soap and water, bleach cleanable (1:10)';
-const T=s=>s.split('-').map(w=>w?w[0].toUpperCase()+w.slice(1):w).join('-');
+/* ---------- Catalog: Charlotte Fabrics books, colors and per-color specifications ----------
+   colors: code-name pairs in book order. specs: the distinct values per field.
+   sv: one entry per color — one base-36 index per spec field (_ = not verified, so omitted)
+   then "." and Charlotte's spec-sheet id. Specs were read from each color's own Charlotte page. */
+const SPECS_CHECKED='2026-12-04';
 const books=[
- {id:'value-stripes',name:'Value Stripes',kind:'Fabric',price:57,dir:'2026/01/',suf:'_Large-1-31-2025-300x300.jpg',rule:'name',cover:'2026/02/Value-Stripes.jpg',
-  desc:'Stripes that work in casual and dressy rooms, with stain resistance built right into the fabric.',
-  specs:[['Durability','Exceeds 102,000 double rubs'],['Finish',ECO],['Content','98% polypropylene, 2% polyester'],['Width','54 inches'],['Cleaning',EASY],['Fire rating',FIRE]],
-  pre:'d',colors:'5087-navy,5095-biscuit,5088-bay-leaf,5082-pine,5103-hunter,5083-caper,5089-sage,5090-herbal,5091-hazelnut,5084-tawny,5092-putty,5109-sepia,5104-camel,5093-flax,5085-umber,5094-taupe,5105-jute,5106-mushroom,5110-pebble,5086-dove,5096-grey,5107-shadow,5111-graphite,5097-pumice,5098-fog,5112-blueberry,5099-atlantic,5100-blue,5101-cadet,5108-admiral,5102-denim'},
- {id:'value-tweed',name:'Value Tweed',kind:'Fabric',price:57,dir:'2026/01/',suf:'_Large-1-31-2025-300x300.jpg',rule:'name',cover:'2026/02/Value-Tweed.jpg',
-  desc:'Nubby tweeds and herringbones for a tailored, textured look. Easy to clean and built for everyday use.',
-  specs:[['Durability','Exceeds 72,000 double rubs'],['Finish',ECO],['Content','97% polypropylene, 3% polyester'],['Cleaning',EASY]],
-  pre:'d',colors:'5115-confetti,5131-petal,5116-pewter,5132-vapor,5117-stone,5133-smoke,5118-fog,5134-pumice,5119-cream,5135-pearl,5120-dune,5136-curry,5121-burlap,5137-chocolate,5122-hazelnut,5138-chestnut,5123-pecan,5139-abalone,5124-sisal,5140-mushroom,5125-ecru,5141-sterling,5126-horizon,5142-haze,5127-basil,5143-herbal,5128-pool,5144-atlantic,5129-oasis,5145-powder-blue,5130-baltic,5146-navy'},
- {id:'value-plaids',name:'Value Plaids',kind:'Fabric',price:57,dir:'2026/01/',suf:'_Large-1-31-2025-300x300.jpg',rule:'name',cover:'2026/02/Value-Plaids.jpg',
-  desc:'Classic houndstooth and tailored plaids, made with easy-care performance yarns.',
-  specs:[['Durability','Exceeds 90,000 double rubs'],['Finish',ECO],['Content','97% polypropylene, 3% polyester'],['Cleaning',EASY]],
-  pre:'d',colors:'5067-horizon,5075-almond,5053-beige,5043-oyster,5054-shitake,5072-dove,5046-mushroom,5055-pumice,5044-fog,5057-pewter,5073-onyx,5056-shadow,5045-granite,5058-antique,5074-coffee,5050-hemp,5059-latte,5060-thyme,5047-biscotti,5061-woodland,5062-moss,5063-herbal,5048-hazelnut,5064-spa,5076-mist,5065-mineral,5077-baltic,5069-sky,5049-dresden,5066-tide,5078-denim,5068-blueberry,5051-dune,5070-cadet,5079-navy,5071-ink,5052-graphite'},
- {id:'value-boucle',name:'Value Boucle',kind:'Fabric',price:57,dir:'2026/01/',suf:'_Large-1-31-2025-300x300.jpg',rule:'name',cover:'2026/02/Value-Boucle.jpg',
-  desc:'Nubby, dimensional boucle weaves that add depth and texture. Very tough and easy to clean.',
-  specs:[['Durability','Exceeds 174,000 double rubs'],['Finish',ECO],['Content','97% polypropylene, 3% polyester'],['Cleaning',EASY]],
-  pre:'d',colors:'4910-cotton,4911-fog,4930-snow,4912-chalk,4931-bone,4932-mushroom,4913-dune,4914-dove,4915-stone,4933-ash,4916-slate,4917-onyx,4934-sky,4918-powder-blue,4919-granite,4920-baltic,4921-delft,4922-denim,4923-storm,4924-linen,4925-shortbread,4926-camel,4927-sepia,4928-almond,4929-hickory,4935-walnut'},
- {id:'value-modern',name:'Value Modern',kind:'Fabric',price:57,dir:'2026/01/',suf:'_Large-1-31-2025-300x300.jpg',rule:'name',cover:'2026/02/Value-Modern.jpg',
-  desc:'Contemporary textures and geometric patterns for today\'s homes, with built-in stain resistance.',
-  specs:[['Durability','Exceeds 102,000 double rubs'],['Finish',ECO],['Content','100% polypropylene'],['Cleaning',EASY]],
-  pre:'d',colors:'5030-lichen,5037-soot,5018-smoke,5031-fog,5008-gunmetal,5017-gravel,5026-zinc,5036-cement,5025-stone,5024-dove,5007-fog,5035-pebble,5023-bone,5028-linen,5011-oat,5034-camel,5022-sable,5012-pecan,5013-mahogany,5029-mushroom,5014-biscotti,5015-silversage,5006-sage,5016-silver,5019-blue,5038-sky,5032-atlantic,5009-nautic,5039-coastal,5020-cadet,5027-harbor,5010-denim,5033-wedgewood,5040-marine,5021-ink'},
- {id:'value-chenille',name:'Value Chenille',kind:'Fabric',price:57,dir:'2026/01/',suf:'_Large-1-31-2025-300x300.jpg',rule:'name',cover:'2026/02/Value-Chenille.jpg',
-  desc:'Soft, touchable chenille that brings warmth to a room and stands up to daily use.',
-  specs:[['Durability','Exceeds 102,000 double rubs'],['Finish',ECO],['Content','55% recycled polyester, 25% polypropylene, 20% polyester'],['Cleaning',EASY]],
-  pre:'d',colors:'4947-wintergreen,4938-oat,4948-cloud,4949-alabaster,4939-eggshell,4950-oyster,4940-champagne,4951-khaki,4952-maple,4941-carob,4953-cedar,4942-coffee,4954-chocolate,4943-herbal,4955-spruce,4956-aegean,4957-harbor,4944-blueberry,4958-fossil,4959-dove,4945-fog,4960-ash,4961-sterling,4962-shadow,4946-charcoal,4963-iron'},
- {id:'value-classics',name:'Value Classics',kind:'Fabric',price:57,dir:'2026/01/',suf:'_Large-1-31-2025-300x300.jpg',rule:'name',cover:'2026/02/Value-Classics.jpg',
-  desc:'Timeless small patterns and chair-scale weaves that never go out of style.',
-  specs:[['Durability','Exceeds 54,000 double rubs'],['Finish',ECO],['Content','100% polypropylene'],['Cleaning',EASY],['Fire rating',FIRE]],
-  pre:'d',colors:'4990-adriatic,4981-navy,4982-antique,4991-flax,4975-wheat,4966-brass,4997-pebble,4967-carmine,4998-brick,4983-cherry,4992-crimson,4968-pearl,4976-putty,4993-silver,4999-stone,4969-nickel,4977-slate,4984-pewter,4970-gunmetal,4978-smoke,4994-mushroom,4985-mink,5000-biscotti,4986-khaki,4979-bark,4971-coffee,5001-lichen,4987-alfalfa,4995-spring,5002-basil,4972-mist,4980-mineral,4988-haze,5003-pacific,4973-surf,4989-denim,4996-azure,4974-admiral'},
- {id:'sueded-velvet',name:'Sueded Velvet',kind:'Fabric',price:57,dir:'2024/06/',suf:'_Large-300x300.jpg',rule:'name',cover:'2024/06/Sueded-Velvet-Summer-2024.jpg',
-  desc:'Smooth, supple velvet with a soft suede-like touch. Elegant on tufted chairs, headboards and accent pieces.',
-  specs:[['Durability','Exceeds 110,000 double rubs'],['Finish','Fade resistant'],['Content','100% polyester, fleece backing'],['Width','54 inches'],['Cleaning','Solvent based'],['Fire rating',FIRE]],
-  pre:'d',colors:'4493-crimson,4494-linen,4495-vanilla,4496-custard,4497-tan,4498-khaki,4499-camel,4500-ochre,4501-ginger,4502-salsa,4503-adobe,4504-blush,4505-cranberry,4506-cinnamon,4507-cocoa,4508-bark,4509-espresso,4510-cotton,4511-pearl,4512-fawn,4513-dove,4514-sage,4515-eucalyptus,4516-dill,4517-pine,4518-lagoon,4519-chambray,4520-aegean,4521-navy,4522-pewter,4523-charcoal,4524-caviar'},
- {id:'goldenrod',name:'Goldenrod',kind:'Fabric',price:57,dir:'2025/09/',suf:'_Large-300x300.jpg',rule:'name',cover:'2025/09/Goldenrod-Book-Page-1.jpg',
-  desc:'A big mix of patterns and textures with a permanent stain, liquid and odor repelling finish.',
-  specs:[['Durability','Exceeds 100,000 double rubs'],['Finish','Lifeguard: permanently repels liquid, stain, soil and odor. Fade resistant'],['Content','100% polyester'],['Cleaning','Water based']],
-  pre:'f',colors:'100-163,300-333,300-299,300-339,200-212,200-211,300-322,400-191,200-194,300-294,300-335,200-215,300-319,200-189,200-199,400-192,300-321,200-201,300-318,300-331,100-156,300-311,100-155,200-210,300-343,300-330,100-162,300-328,300-336,400-193,300-297,300-295,200-204,300-316,400-188,300-293,400-187,300-323,300-306,300-305,300-301,200-192,200-190,100-160,200-197,300-324,200-209,200-188,100-157,200-195,300-327,300-341,300-325,300-308,300-307,300-346,300-309',
+ {id:"value-stripes",name:"Value Stripes",kind:"Fabric",tier:"designer",dir:"2026/01/",suf:"_Large-1-31-2025-300x300.jpg",rule:"name",cover:"2026/02/Value-Stripes.jpg",pre:"d",
+  desc:"Stripes in a wide range of colors. Charlotte lists every color in this book with EcoFiber yarns that resist stains without an added treatment, and as cleanable with mild soap and water.",
+  colors:"5087-navy,5095-biscuit,5088-bay-leaf,5082-pine,5103-hunter,5083-caper,5089-sage,5090-herbal,5091-hazelnut,5084-tawny,5092-putty,5109-sepia,5104-camel,5093-flax,5085-umber,5094-taupe,5105-jute,5106-mushroom,5110-pebble,5086-dove,5096-grey,5107-shadow,5111-graphite,5097-pumice,5098-fog,5112-blueberry,5099-atlantic,5100-blue,5101-cadet,5108-admiral,5102-denim",
+  specs:{"Durability": ["Exceeds 102,000 Wyzenbeek rubs (heavy duty)", "Exceeds 90,000 Wyzenbeek rubs (heavy duty)"], "Content": ["98% Polypropylene, 2% Polyester", "100% Polypropylene", "97% Polypropylene, 3% Polyester", "81% Polypropylene, 19% Polyester", "94% Polypropylene, 4% Recycled Polyester, 2% Polyester"], "Finish": ["EcoFiber: Naturally Inherent Stain Resistance With No Added Treatment, Fade Resistant"], "Cleaning": ["Stains Release Easily With Mild Soap & Water, Bleach Cleanable (1:10)"], "Flammability tests": ["CA 117-E, UFAC Class 1, NFPA 260"], "Width": ["54 inches"], "Markets": ["Home & Contract"]},
+  sv:"0000000.4247718,0100000.4247819,0200000.4247771,0000000.4247868,0200000.4247772,0000000.4247869,0300000.4247773,0100000.4247870,0200000.4247774,0000000.4247815,0300000.4247783,1400000.4247816,0200000.4247784,0200000.4247817,0000000.4247785,0100000.4247818,0200000.4247786,0200000.4247700,1400000.4247820,0000000.4247701,0300000.4247821,0200000.4247713,1400000.4247822,0200000.4247714,0100000.4247823,1400000.4247715,0300000.4247824,0200000.4247716,0100000.4247825,0200000.4247717,0200000.4247826"},
+ {id:"value-tweed",name:"Value Tweed",kind:"Fabric",tier:"designer",dir:"2026/01/",suf:"_Large-1-31-2025-300x300.jpg",rule:"name",cover:"2026/02/Value-Tweed.jpg",pre:"d",
+  desc:"Tweeds and herringbone-style textures. Every color uses Charlotte’s EcoFiber yarns and cleans with mild soap and water.",
+  colors:"5115-confetti,5131-petal,5116-pewter,5132-vapor,5117-stone,5133-smoke,5118-fog,5134-pumice,5119-cream,5135-pearl,5120-dune,5136-curry,5121-burlap,5137-chocolate,5122-hazelnut,5138-chestnut,5123-pecan,5139-abalone,5124-sisal,5140-mushroom,5125-ecru,5141-sterling,5126-horizon,5142-haze,5127-basil,5143-herbal,5128-pool,5144-atlantic,5129-oasis,5145-powder-blue,5130-baltic,5146-navy",
+  specs:{"Durability": ["Exceeds 72,000 Wyzenbeek rubs (heavy duty)", "Exceeds 102,000 Wyzenbeek rubs (heavy duty)"], "Content": ["97% Polypropylene, 3% Polyester", "54% Olefin, 46% Polyester"], "Finish": ["EcoFiber: Naturally Inherent Stain Resistance With No Added Treatment, Fade Resistant"], "Cleaning": ["Stains Release Easily With Mild Soap & Water, Bleach Cleanable (1:10)"], "Flammability tests": ["CA 117-E, UFAC Class 1, NFPA 260"], "Width": ["54 inches"], "Markets": ["Home & Contract"]},
+  sv:"0000000.4247827,1100000.4247719,0000000.4247828,1100000.4247874,0000000.4247720,1100000.4247829,0000000.4247847,1100000.4247871,0000000.4247797,1100000.4247872,0000000.4247798,1100000.4247875,0000000.4247799,1100000.4247876,0000000.4247800,1100000.4247877,0000000.4247883,1100000.4247848,0000000.4247884,1100000.4247878,0000000.4247885,1100000.4247801,0000000.4247736,1100000.4247802,0000000.4247737,1100000.4247803,0000000.4247738,1100000.4247739,0000000.4247804,1100000.4247740,0000000.4247805,1100000.4247741"},
+ {id:"value-plaids",name:"Value Plaids",kind:"Fabric",tier:"designer",dir:"2026/01/",suf:"_Large-1-31-2025-300x300.jpg",rule:"name",cover:"2026/02/Value-Plaids.jpg",pre:"d",
+  desc:"Houndstooth and tailored plaids. Every color uses Charlotte’s EcoFiber yarns and cleans with mild soap and water.",
+  colors:"5067-horizon,5075-almond,5053-beige,5043-oyster,5054-shitake,5072-dove,5046-mushroom,5055-pumice,5044-fog,5057-pewter,5073-onyx,5056-shadow,5045-granite,5058-antique,5074-coffee,5050-hemp,5059-latte,5060-thyme,5047-biscotti,5061-woodland,5062-moss,5063-herbal,5048-hazelnut,5064-spa,5076-mist,5065-mineral,5077-baltic,5069-sky,5049-dresden,5066-tide,5078-denim,5068-blueberry,5051-dune,5070-cadet,5079-navy,5071-ink,5052-graphite",
+  specs:{"Durability": ["Exceeds 90,000 Wyzenbeek rubs (heavy duty)", "Exceeds 174,000 Wyzenbeek rubs (heavy duty)", "Exceeds 102,000 Wyzenbeek rubs (heavy duty)", "Exceeds 170,000 Wyzenbeek rubs (heavy duty)"], "Content": ["97% Polypropylene, 3% Polyester", "100% Polypropylene", "65% Polypropylene, 31% Recycled Polyester, 4% Polyester"], "Finish": ["EcoFiber: Naturally Inherent Stain Resistance With No Added Treatment, Fade Resistant"], "Cleaning": ["Stains Release Easily With Mild Soap & Water, Bleach Cleanable (1:10)"], "Flammability tests": ["CA 117-E, UFAC Class 1, NFPA 260"], "Width": ["54 inches"], "Markets": ["Home & Contract"]},
+  sv:"0000000.4247768,1100000.4247756,2200000.4247735,3100000.4247891,0000000.4247751,1100000.4247775,3100000.4247894,2200000.4247776,3100000.4247889,0000000.4247753,1100000.4247752,2200000.4247777,3100000.4247887,2200000.4247778,1100000.4247754,3100000.4247890,2200000.4247779,0000000.4247755,3100000.4247892,2200000.4247780,2200000.4247781,0000000.4247757,3100000.4247895,2200000.4247782,1100000.4247758,0000000.4247794,1100000.4247767,0000000.4247769,3100000.4247893,0000000.4247795,1100000.4247796,0000000.4247813,3100000.4247886,2200000.4247770,1100000.4247814,2200000.4247867,3100000.4247888"},
+ {id:"value-boucle",name:"Value Boucle",kind:"Fabric",tier:"designer",dir:"2026/01/",suf:"_Large-1-31-2025-300x300.jpg",rule:"name",cover:"2026/02/Value-Boucle.jpg",pre:"d",
+  desc:"Nubby boucle weaves. Every color uses Charlotte’s EcoFiber yarns and cleans with mild soap and water.",
+  colors:"4910-cotton,4911-fog,4930-snow,4912-chalk,4931-bone,4932-mushroom,4913-dune,4914-dove,4915-stone,4933-ash,4916-slate,4917-onyx,4934-sky,4918-powder-blue,4919-granite,4920-baltic,4921-delft,4922-denim,4923-storm,4924-linen,4925-shortbread,4926-camel,4927-sepia,4928-almond,4929-hickory,4935-walnut",
+  specs:{"Durability": ["Exceeds 174,000 Wyzenbeek rubs (heavy duty)", "Exceeds 204,000 Wyzenbeek rubs (heavy duty)", "Exceeds 60,000 Wyzenbeek rubs (heavy duty)"], "Content": ["97% Polypropylene, 3% Polyester", "99% Polypropylene, 1% Polyester", "98% Polypropylene, 2% Polyester"], "Finish": ["EcoFiber: Naturally Inherent Stain Resistance With No Added Treatment, Fade Resistant"], "Cleaning": ["Stains Release Easily With Mild Soap & Water, Bleach Cleanable (1:10)"], "Flammability tests": ["CA 117-E, UFAC Class 1, NFPA 260"], "Width": ["54 inches"], "Markets": ["Home & Contract"]},
+  sv:"0000000.4247702,1100000.4247830,2200000.4247703,1100000.4247831,2200000.4247704,2200000.4247832,1100000.4247705,1100000.4247668,0000000.4247721,2200000.4247833,1100000.4247722,0000000.4247834,2200000.4247723,0000000.4247835,1100000.4247724,0000000.4247836,1100000.4247727,0000000.4247837,1100000.4247728,0000000.4247838,0000000.4247729,1100000.4247839,0000000.4247742,1100000.4247840,0000000.4247743,2200000.4247842"},
+ {id:"value-modern",name:"Value Modern",kind:"Fabric",tier:"designer",dir:"2026/01/",suf:"_Large-1-31-2025-300x300.jpg",rule:"name",cover:"2026/02/Value-Modern.jpg",pre:"d",
+  desc:"Contemporary textures and small geometrics. Every color uses Charlotte’s EcoFiber yarns and cleans with mild soap and water.",
+  colors:"5030-lichen,5037-soot,5018-smoke,5031-fog,5008-gunmetal,5017-gravel,5026-zinc,5036-cement,5025-stone,5024-dove,5007-fog,5035-pebble,5023-bone,5028-linen,5011-oat,5034-camel,5022-sable,5012-pecan,5013-mahogany,5029-mushroom,5014-biscotti,5015-silversage,5006-sage,5016-silver,5019-blue,5038-sky,5032-atlantic,5009-nautic,5039-coastal,5020-cadet,5027-harbor,5010-denim,5033-wedgewood,5040-marine,5021-ink",
+  specs:{"Durability": ["Exceeds 102,000 Wyzenbeek rubs (heavy duty)", "Exceeds 60,000 Wyzenbeek rubs (heavy duty)", "Exceeds 90,000 Wyzenbeek rubs (heavy duty)", "Exceeds 78,000 Wyzenbeek rubs (heavy duty)"], "Content": ["100% Polypropylene", "99% Polypropylene, 1% Polyester"], "Finish": ["EcoFiber: Naturally Inherent Stain Resistance With No Added Treatment, Fade Resistant"], "Cleaning": ["Stains Release Easily With Mild Soap & Water, Bleach Cleanable (1:10)"], "Flammability tests": ["CA 117-E, UFAC Class 1, NFPA 260"], "Width": ["54 inches"], "Markets": ["Home & Contract"]},
+  sv:"0000000.4247694,0100000.4247846,1000000.4247699,0000000.4247711,2000000.4247712,1000000.4247698,3000000.4247710,0100000.4247709,3000000.4247708,3000000.4247726,2000000.4247707,0100000.4247706,3000000.4247696,0000000.4247682,1000000.4247690,0100000.4247683,3000000.4247691,1000000.4247684,1000000.4247692,0000000.4247685,1000000.4247693,1000000.4247686,2000000.4247695,1000000.4247697,1000000.4247761,0100000.4247762,0000000.4247730,2000000.4247731,0100000.4247732,1000000.4247763,3000000.4247764,2000000.4247733,0000000.4247765,0100000.4247734,1000000.4247766"},
+ {id:"value-chenille",name:"Value Chenille",kind:"Fabric",tier:"designer",dir:"2026/01/",suf:"_Large-1-31-2025-300x300.jpg",rule:"name",cover:"2026/02/Value-Chenille.jpg",pre:"d",
+  desc:"Soft chenille made partly from recycled polyester. Every color uses Charlotte’s EcoFiber yarns and cleans with mild soap and water.",
+  colors:"4947-wintergreen,4938-oat,4948-cloud,4949-alabaster,4939-eggshell,4950-oyster,4940-champagne,4951-khaki,4952-maple,4941-carob,4953-cedar,4942-coffee,4954-chocolate,4943-herbal,4955-spruce,4956-aegean,4957-harbor,4944-blueberry,4958-fossil,4959-dove,4945-fog,4960-ash,4961-sterling,4962-shadow,4946-charcoal,4963-iron",
+  specs:{"Durability": ["Exceeds 102,000 Wyzenbeek rubs (heavy duty)", "Exceeds 84,000 Wyzenbeek rubs (heavy duty)"], "Content": ["55% Recycled Polyester, 25% Polypropylene, 20% Polyester", "58% Recycled Polyester, 24% Polyester, 18% Polypropylene", "80% Recycled Polyester, 20% Polyester"], "Finish": ["EcoFiber: Naturally Inherent Stain Resistance With No Added Treatment, Fade Resistant"], "Cleaning": ["Stains Release Easily With Mild Soap & Water, Bleach Cleanable (1:10)"], "Flammability tests": ["CA 117-E, UFAC Class 1, NFPA 260"], "Width": ["54 inches"], "Markets": ["Home & Contract"]},
+  sv:"0000000.4247744,1100000.4247843,0200000.4247745,0000000.4247670,1100000.4247746,0200000.4247671,1100000.4247747,0000000.4247672,0000000.4247748,1100000.4247673,0200000.4247749,1100000.4247674,0200000.4247750,1100000.4247675,0200000.4247759,0200000.4247676,0000000.4247760,1100000.4247844,0000000.4247845,0200000.4247849,1100000.4247787,0000000.4247850,0200000.4247788,0000000.4247851,1100000.4247789,0200000.4247852"},
+ {id:"value-classics",name:"Value Classics",kind:"Fabric",tier:"designer",dir:"2026/01/",suf:"_Large-1-31-2025-300x300.jpg",rule:"name",cover:"2026/02/Value-Classics.jpg",pre:"d",
+  desc:"Traditional small patterns and weaves. Every color uses Charlotte’s EcoFiber yarns. Charlotte lists a few colors for home use only, so check Fabric details for commercial seating.",
+  colors:"4990-adriatic,4981-navy,4982-antique,4991-flax,4975-wheat,4966-brass,4997-pebble,4967-carmine,4998-brick,4983-cherry,4992-crimson,4968-pearl,4976-putty,4993-silver,4999-stone,4969-nickel,4977-slate,4984-pewter,4970-gunmetal,4978-smoke,4994-mushroom,4985-mink,5000-biscotti,4986-khaki,4979-bark,4971-coffee,5001-lichen,4987-alfalfa,4995-spring,5002-basil,4972-mist,4980-mineral,4988-haze,5003-pacific,4973-surf,4989-denim,4996-azure,4974-admiral",
+  specs:{"Durability": ["Exceeds 54,000 Wyzenbeek rubs (heavy duty)", "Exceeds 60,000 Wyzenbeek rubs (heavy duty)", "Exceeds 30,000 Wyzenbeek rubs (heavy duty)", "Exceeds 102,000 Wyzenbeek rubs (heavy duty)"], "Content": ["100% Polypropylene", "95% Polypropylene, 5% Polyester", "100% Olefin", "99% Polypropylene, 1% Polyester"], "Finish": ["EcoFiber: Naturally Inherent Stain Resistance With No Added Treatment, Fade Resistant"], "Cleaning": ["Stains Release Easily With Mild Soap & Water, Bleach Cleanable (1:10)"], "Flammability tests": ["CA 117-E, UFAC Class 1, NFPA 260"], "Width": ["54 inches"], "Markets": ["Home & Contract", "Home"]},
+  sv:"0000000.4247681,1100000.4247689,0000000.4247790,2200001.4247853,1100000.4247791,3300000.4247854,3200000.4247792,3300000.4247855,3200000.4247793,0000000.4247856,2200001.4247806,3300000.4247857,1100000.4247807,2200001.4247858,3200000.4247808,3300000.4247859,1100000.4247809,0000000.4247860,3300000.4247810,1100000.4247861,2200001.4247811,0000000.4247862,3200000.4247863,0000000.4247678,1100000.4247864,3300000.4247812,3200000.4247879,0000000.4247865,2200001.4247880,3200000.4247866,3300000.4247881,1100000.4247873,0000000.4247882,3200000.4247677,3300000.4247679,0000000.4247687,2200001.4247680,3300000.4247688"},
+ {id:"sueded-velvet",name:"Sueded Velvet",kind:"Fabric",tier:"designer",dir:"2024/06/",suf:"_Large-300x300.jpg",rule:"name",cover:"2024/06/Sueded-Velvet-Summer-2024.jpg",pre:"d",
+  desc:"Velvet with a soft, suede-like feel. This is an online designer book from $57 per yard. Our premium velvet, from $72.90 per yard, is a separate selection you see in our shop. Charlotte lists this velvet as solvent-cleanable.",
+  colors:"4493-crimson,4494-linen,4495-vanilla,4496-custard,4497-tan,4498-khaki,4499-camel,4500-ochre,4501-ginger,4502-salsa,4503-adobe,4504-blush,4505-cranberry,4506-cinnamon,4507-cocoa,4508-bark,4509-espresso,4510-cotton,4511-pearl,4512-fawn,4513-dove,4514-sage,4515-eucalyptus,4516-dill,4517-pine,4518-lagoon,4519-chambray,4520-aegean,4521-navy,4522-pewter,4523-charcoal,4524-caviar",
+  specs:{"Durability": ["Exceeds 110,000 Wyzenbeek rubs (heavy duty)"], "Content": ["100% Polyester, Fleece Backing"], "Finish": ["Fade Resistant"], "Cleaning": ["Solvent Based"], "Flammability tests": ["CA 117-E, UFAC Class 1, NFPA 260"], "Width": ["54 inches"], "Markets": ["Home & Contract"]},
+  sv:"0000000.3442268,0000000.3442136,0000000.3442269,0000000.3442137,0000000.3442270,0000000.3442138,0000000.3442271,0000000.3442139,0000000.3442272,0000000.3442142,0000000.3442273,0000000.3442143,0000000.3442218,0000000.3442144,0000000.3442219,0000000.3442145,0000000.3442220,0000000.3442146,0000000.3442221,0000000.3442147,0000000.3442222,0000000.3442148,0000000.3442223,0000000.3442042,0000000.3442233,0000000.3442044,0000000.3442234,0000000.3442045,0000000.3442235,0000000.3442047,0000000.3442236,0000000.3442049"},
+ {id:"goldenrod",name:"Goldenrod",kind:"Fabric",tier:"designer",dir:"2025/09/",suf:"_Large-300x300.jpg",rule:"name",cover:"2025/09/Goldenrod-Book-Page-1.jpg",pre:"f",
+  desc:"A mixed book of patterns and textures. Finish, content, durability and cleaning differ from pattern to pattern, so open a pattern to see its own details.",
+  colors:"100-163,300-333,300-299,300-339,200-212,200-211,300-322,400-191,200-194,300-294,300-335,200-215,300-319,200-189,200-199,400-192,300-321,200-201,300-318,300-331,100-156,300-311,100-155,200-210,300-343,300-330,100-162,300-328,300-336,400-193,300-297,300-295,200-204,300-316,400-188,300-293,400-187,300-323,300-306,300-305,300-301,200-192,200-190,100-160,200-197,300-324,200-209,200-188,100-157,200-195,300-327,300-341,300-325,300-308,300-307,300-346,300-309",
+  specs:{"Durability": ["Exceeds 100,000 Wyzenbeek rubs (heavy duty)", "Exceeds 30,000 Wyzenbeek rubs (heavy duty)", "Exceeds 200,000 Wyzenbeek rubs (heavy duty)", "Exceeds 204,000 Wyzenbeek rubs (heavy duty)", "Exceeds 60,000 Wyzenbeek rubs (heavy duty)", "Exceeds 102,000 Wyzenbeek rubs (heavy duty)", "Exceeds 126,000 Wyzenbeek rubs (heavy duty)", "Exceeds 48,000 Wyzenbeek rubs (heavy duty)", "Exceeds 40,000 Wyzenbeek rubs (heavy duty)", "Exceeds 66,000 Wyzenbeek rubs (heavy duty)", "Exceeds 54,000 Wyzenbeek rubs (heavy duty)", "Exceeds 134,000 Wyzenbeek rubs (heavy duty)", "Exceeds 150,000 Wyzenbeek rubs (heavy duty)", "Exceeds 120,000 Wyzenbeek rubs (heavy duty)"], "Content": ["100% Polyester", "100% Polypropylene", "59% Polyester, 29% Recycled Cotton, 12% Recycled Polyester", "55% Polyester, 45% Olefin", "60% Polyester, 40% Olefin", "57% Polyester, 43% Olefin", "46% Polyester, 38% Recycled Cotton, 16% Recycled Polyester", "99% Polypropylene, 1% Polyester", "99% Olefin, 1% Polyester", "61% Olefin, 39% Recycled Polyester", "50% Recycled Cotton, 29% Polyester, 21% Recycled Polyester", "78% Olefin, 22% Polyester", "57% Polypropylene, 25% Polyester, 18% Recycled Polyester", "98% Olefin, 2% Polyester", "65% Olefin, 35% Polyester", "98% Polypropylene, 2% Polyester", "85% Olefin, 15% Polyester", "52% Polyester, 48% Olefin", "55% Olefin, 45% Polyester", "88% Polyester, 12% Rayon", "71% Cotton, 29% Polyester", "52% Cotton, 48% Polyester", "60% Recycled Polyester, 22% Polyester, 18% Polypropylene", "70% Cotton, 30% Polyester", "62% Polyester, 20% Recycled Cotton, 9% Recycled Polyester, 9% Rayon", "61% Olefin, 39% Polyester", "88% Olefin, 12% Polyester", "71% Olefin, 29% Polyester", "57% Olefin, 43% Polyester", "70% Polyester, 30% Acrylic", "97% Olefin, 3% Polyester", "100% Olefin", "62% Olefin,38% Polyester", "82% Polyester, 18% Acrylic", "86% Polyester, 14% Acrylic"], "Finish": ["Lifeguard: Permanently Repels Liquid, Stain, Soil & Odor, Fade Resistant", "EcoFiber: Naturally Inherent Stain Resistance With No Added Treatment, Fade Resistant", "Crypton: Permanently Repels Liquid, Stain, Soil & Odor", "Ecofiber: Naturally Inherent Stain Resistance With No Added Treatment, Fade Resistant", "Crypton: Permanently Repels Liquid, Stain, Soil & Odor, Fade Resistant"], "Cleaning": ["Water Based", "Stains Release Easily With Mild Soap & Water, Bleach Cleanable (1:10)", "Solvent Based"], "Flammability tests": ["CA 117-E, UFAC Class 1, NFPA 260"], "Width": ["54 inches"], "Markets": ["Home & Contract", "Home"]},
+  sv:"0000000.4266310,1111001.4193189,2220000.4193216,3111000.4193191,4331000.4193162,5431000.4193003,6531000.4193011,0040000.4193098,7111001.4193004,2620000.4193013,5111000.4193182,5711000.4193169,5831000.4193163,5931000.4193076,3111000.4193006,2a20000.4193201,5b31000.4193166,8c11001.4193007,5d31000.4193009,9d31000.4193065,4711000.4193075,5e31000.4193168,af11000.4192999,5g31000.4193180,6431000.4193010,5h31000.4193165,5f11000.4193181,5i31000.4193164,5f11000.4193183,bj20000.4193099,2k20000.4193192,2l20000.4193185,0m11000.4193167,6531000.4193186,ca20000.4193079,0n20000.4193279,0o20000.4193280,5p31000.4193005,2040000.4192964,d040000.4193083,2040000.4192974,5831000.4193077,5q31000.4193001,5r31000.4193074,5s31000.4192946,0t02000.4192957,5u31000.4193002,5d31000.4193000,1v31001.4193112,5s31000.4192976,0t02000.4192959,5w31000.4193008,0t02000.4192958,2x40000.4192963,2040000.4192953,0040000.4192945,2y40000.4192966",
   fix:{'f100-163':'2026/03/F100-163_Large-300x300.jpg'}},
- {id:'leather-looks',name:'Leather Looks',kind:'Vinyl & leather look',price:57,dir:'2024/02/',suf:'_Large-v1-300x300.jpg',rule:'name',cover:'2024/02/Leather-looks.jpg',
-  desc:'The look of leather in a soft, durable, stain resistant fabric. Great for sofas, chairs and dining seats.',
-  specs:[['Durability','Exceeds 100,000 double rubs'],['Finish','Stain resistant'],['Content','100% polyester'],['Cleaning','Mild soap and water']],
-  pre:'v',colors:'868-buckskin,880-black,906-dune,896-desert,907-cognac,860-saddle,886-copper,869-bronze,897-chestnut,888-pueblo,884-maple,870-bark,889-beaver,871-umber,908-earth,881-coffee,887-tobacco,900-whiskey,855-hickory,890-cinnamon,861-rust,862-clove,872-pecan,873-bison,891-sable,856-chocolate,909-cocoa,898-espresso,874-walnut,857-fog,892-tusk,882-ash,875-clay,858-latte,901-bone,863-flint,910-silver,899-pebble,902-stone,893-concrete,864-slate,883-storm,865-pewter,885-smoke,859-steel,903-iron,904-mink,894-granite,876-graphite,895-steel,866-gunmetal,877-lead,878-charcoal,905-raven,867-onyx,879-ebony'},
- {id:'ultrahyde-pro-ii',name:'UltraHyde Pro II',kind:'Vinyl & leather look',price:58,dir:'2025/02/',suf:'_Large-300x300.jpg',rule:'code',cover:'2025/02/Ultrahyde-pro-ii.jpg',
-  desc:'High-performance vinyl that looks like real leather. Ink and stain resistant, and extremely tough.',
-  specs:[['Durability','Exceeds 2,000,000 double rubs'],['Finish','Remarkable finish: ink and stain resistant'],['Content','Vinyl / polyurethane'],['Cleaning','Mild soap and water']],
-  pre:'v',colors:'931-mahogany,934-pebble,933-beige,932-ivory,912-caramel,915-bourbon,917-chestnut,916-cognac,924-saddle,922-rust,920-umber,918-sienna,923-tawny,919-brandy,921-toffee,926-chocolate,925-walnut,927-espresso,929-cocoa,930-coffee,928-earth,941-onyx,943-midnight,942-raven,913-ink,914-oxford,938-gunmetal,937-graphite,936-lead,935-clay,939-olive,940-spruce'},
- {id:'marine-vinyl-ii',name:'Marine Vinyl II',kind:'Vinyl & leather look',price:57,dir:'2025/09/',suf:'_Large-300x300.jpg',rule:'code',cover:'2025/09/Marine-Vinyl-II-Book-Page-1.jpg',
-  desc:'Heavy marine-grade vinyl in 76 colors. Resists liquid, fading, mildew and bacteria. Great for patios, boats, restaurants and kitchens.',
-  specs:[['Durability','Exceeds 100,000 double rubs'],['Finish','Liquid, fade, mildew, bacteria and stain resistant. Cold crack -10F'],['Content','100% vinyl, acrylic top coat, 29 oz'],['Cleaning',EASY]],
-  pre:'v',colors:'1031-turquoise,1045-navy,1055-cotton,1002-porcelain,1070-frost,1018-chalk,1058-putty,1001-dove,1059-ash,1064-zinc,1048-sterling,1025-fog,1071-platinum,1074-silver,1054-dolphin,1036-smoke,1003-flint,1005-steel,1024-gunmetal,1010-shadow,1043-lead,1019-charcoal,1073-carbon,1069-raven,1044-onyx,1009-ebony,1076-black,1021-midnight,1035-twilight,1011-indigo,1026-navy,1029-harbor,1033-ocean,1034-sky,1016-bluejay,1014-artic-blue,1056-cobalt,1022-parrot,1015-pearl,1046-apple,1068-white,1008-sugar,1060-snow,1052-rice,1066-ivory,1065-cream,1040-beige,1057-parchment,1023-vanilla,1030-buttermilk,1041-sand,1063-fawn,1049-wheat,1004-oat,1027-alabaster,1013-tan,1067-latte,1006-hazelwood,1007-mushroom,1075-taupe,1012-hazelnut,1050-chocolate,1072-camel,1062-brandy,1042-honey,1047-flax,1051-spice,1038-copper,1037-walnut,1039-garnet,1017-burgundy,1020-crimson,1028-tomato,1061-cherry,1053-pumpkin,1032-sunglow'},
- {id:'durables-iv',name:'Durables IV',kind:'Performance fabric',price:68.90,dir:'2023/12/',suf:'_Large-v1-300x300.jpg',rule:'name',cover:'2025/09/Durables-IV-1.png',
-  desc:'Heavy-duty performance fabric with a permanent stain, liquid and odor repelling finish. Our top pick for homes with dogs and kids.',
-  specs:[['Durability','Exceeds 150,000 double rubs'],['Finish','Lifeguard: permanently repels liquid, stain, soil and odor. Fade resistant'],['Content','100% polyester'],['Width','54 inches'],['Cleaning','Water based'],['Fire rating',FIRE]],
-  pre:'d',colors:'3181-ebony,3086-denim,3103-graphite,3176-steel,3182-pewter,3164-smoke,3129-fog,3093-silver,3144-flannel,3115-storm,3155-granite,3142-ash,3168-dove,3081-gun-metal,3156-charcoal,3128-slate,3089-raven,3163-iron,3114-midnight,3173-onyx,3082-licorice,3097-jet,3106-chocolate,3090-cedar,3154-cappuccino,3104-mocha,3153-tranquil,3146-umber,3098-coffee,3133-peanut,3083-chestnut,3159-pecan,3149-caramel,3096-cocoa,3088-sand,3132-walnut,3152-mahogany,3111-almond,3169-truffle,3113-bark,3162-sepia,3094-taupe,3123-camel,3119-wheat,3148-oat,3177-brass,3107-hickory,3085-praline,3183-mint-chocolate,3134-herb,3131-wintermoss,3084-pistachio,3172-moss,3175-sky,3180-cobalt,3127-aegean,3137-sapphire,3165-persian,3121-oxford,3112-blue,3170-indigo,3130-ink,3092-royal,3099-navy,3145-atlantic,3118-baltic,3100-night,3158-ocean,3138-admiral,3116-rain,3101-azure,3150-marine,3171-juniper,3120-sage,3105-olive,3143-ivy,3179-clover,3122-evergreen,3140-pine,3161-fern,3174-sprout,3157-thyme,3110-cypress,3135-leaf,3147-merlot,3080-barnwood,3124-brick,3095-burgundy,3091-sangria,3108-rust,3136-wine,3126-terracotta,3160-sienna,3151-adobe,3087-spice,3141-henna,3178-chili,3167-currant,3125-ruby,3139-watermelon'}
+ {id:"leather-looks",name:"Leather Looks",kind:"Vinyl & leather look",tier:"designer",dir:"2024/02/",suf:"_Large-v1-300x300.jpg",rule:"name",cover:"2024/02/Leather-looks.jpg",pre:"v",
+  desc:"Materials with the look of leather. Charlotte lists every color with a stain-resistant finish that cleans with mild soap and water. Content varies by color.",
+  colors:"868-buckskin,880-black,906-dune,896-desert,907-cognac,860-saddle,886-copper,869-bronze,897-chestnut,888-pueblo,884-maple,870-bark,889-beaver,871-umber,908-earth,881-coffee,887-tobacco,900-whiskey,855-hickory,890-cinnamon,861-rust,862-clove,872-pecan,873-bison,891-sable,856-chocolate,909-cocoa,898-espresso,874-walnut,857-fog,892-tusk,882-ash,875-clay,858-latte,901-bone,863-flint,910-silver,899-pebble,902-stone,893-concrete,864-slate,883-storm,865-pewter,885-smoke,859-steel,903-iron,904-mink,894-granite,876-graphite,895-steel,866-gunmetal,877-lead,878-charcoal,905-raven,867-onyx,879-ebony",
+  specs:{"Durability": ["Exceeds 100,000 Wyzenbeek rubs (heavy duty)"], "Content": ["100% Polyester", "75% Polyester, 25% Polyurethane", "100% Polyurethane", "69% Polyurethane, 28% Polyester, 3% Cotton", "79% Polyester, 21% Polyurethane", "72% Polyester, 24% Cotton, 4% Rayon"], "Finish": ["Stain Resistant"], "Cleaning": ["Mild Soap & Water"], "Flammability tests": ["CA 117-E, UFAC Class 1, NFPA 260"], "Width": ["54 inches"], "Markets": ["Home & Contract"]},
+  sv:"0000000.3396895,0100000.3396970,0200000.3397019,0000000.3396971,0200000.3397020,0300000.3396972,0000000.3397021,0200000.3396973,0000000.3397022,0400000.3396974,0000000.3397023,0000000.3396975,0400000.3397024,0000000.3396976,0200000.3397025,0100000.3396982,0000000.3397032,0500000.3396983,0000000.3397033,0400000.3396984,0300000.3397034,0300000.3396985,0200000.3397035,0000000.3396986,0400000.3397036,0000000.3396987,0200000.3397037,0000000.3396995,0200000.3397043,0000000.3396996,0400000.3397044,0100000.3396872,0200000.3397045,0000000.3396873,0500000.3397046,0300000.3396874,0200000.3396997,0000000.3396875,0500000.3396998,0400000.3396876,0300000.3396999,0100000.3396877,0300000.3397000,0000000.3396878,0000000.3397001,0500000.3396885,0500000.3397047,0400000.3397002,0200000.3397048,0400000.3397003,0300000.3396886,0200000.3397049,0000000.3396887,0500000.3397056,0300000.3396888,0200000.3397057"},
+ {id:"ultrahyde-pro-ii",name:"UltraHyde Pro II",kind:"Vinyl & leather look",tier:"hpvinyl",dir:"2025/02/",suf:"_Large-300x300.jpg",rule:"code",cover:"2025/02/Ultrahyde-pro-ii.jpg",pre:"v",
+  desc:"High-performance vinyl with a leather look. Charlotte lists every color with its ink- and stain-resistant Remarkable finish, exceeding 2,000,000 Wyzenbeek rubs.",
+  colors:"931-mahogany,934-pebble,933-beige,932-ivory,912-caramel,915-bourbon,917-chestnut,916-cognac,924-saddle,922-rust,920-umber,918-sienna,923-tawny,919-brandy,921-toffee,926-chocolate,925-walnut,927-espresso,929-cocoa,930-coffee,928-earth,941-onyx,943-midnight,942-raven,913-ink,914-oxford,938-gunmetal,937-graphite,936-lead,935-clay,939-olive,940-spruce",
+  specs:{"Durability": ["Exceeds 2,000,000 Wyzenbeek rubs (heavy duty)"], "Content": ["Vinyl/Polyurethane"], "Finish": ["Remarkable Finish: Ink & Stain Resistant"], "Cleaning": ["Mild Soap & Water"], "Flammability tests": ["CA 117-E, UFAC Class 1, NFPA 260"], "Width": ["54 inches"], "Markets": ["Home & Contract"]},
+  sv:"0000000.4125558,0000000.4125533,0000000.4125564,0000000.4125653,0000000.4125456,0000000.4125640,0000000.4125641,0000000.4125545,0000000.4125556,0000000.4125555,0000000.4125553,0000000.4125552,0000000.4125650,0000000.4125648,0000000.4125649,0000000.4125660,0000000.4125651,0000000.4125557,0000000.4125652,0000000.4125662,0000000.4125659,0000000.4125661,0000000.4125537,0000000.4125569,0000000.4125634,0000000.4125468,0000000.4125535,0000000.4125566,0000000.4125534,0000000.4125565,0000000.4125568,0000000.4125536"},
+ {id:"marine-vinyl-ii",name:"Marine Vinyl II",kind:"Vinyl & leather look",tier:"designer",dir:"2025/09/",suf:"_Large-300x300.jpg",rule:"code",cover:"2025/09/Marine-Vinyl-II-Book-Page-1.jpg",pre:"v",
+  desc:"Heavy vinyl that Charlotte lists as resistant to liquid, fading, mildew, bacteria and stains. A strong fit for furniture such as kitchen, dining and restaurant seating.",
+  colors:"1031-turquoise,1045-navy,1055-cotton,1002-porcelain,1070-frost,1018-chalk,1058-putty,1001-dove,1059-ash,1064-zinc,1048-sterling,1025-fog,1071-platinum,1074-silver,1054-dolphin,1036-smoke,1003-flint,1005-steel,1024-gunmetal,1010-shadow,1043-lead,1019-charcoal,1073-carbon,1069-raven,1044-onyx,1009-ebony,1076-black,1021-midnight,1035-twilight,1011-indigo,1026-navy,1029-harbor,1033-ocean,1034-sky,1016-bluejay,1014-artic-blue,1056-cobalt,1022-parrot,1015-pearl,1046-apple,1068-white,1008-sugar,1060-snow,1052-rice,1066-ivory,1065-cream,1040-beige,1057-parchment,1023-vanilla,1030-buttermilk,1041-sand,1063-fawn,1049-wheat,1004-oat,1027-alabaster,1013-tan,1067-latte,1006-hazelwood,1007-mushroom,1075-taupe,1012-hazelnut,1050-chocolate,1072-camel,1062-brandy,1042-honey,1047-flax,1051-spice,1038-copper,1037-walnut,1039-garnet,1017-burgundy,1020-crimson,1028-tomato,1061-cherry,1053-pumpkin,1032-sunglow",
+  specs:{"Durability": ["Exceeds 100,000 Wyzenbeek rubs (heavy duty)", "Exceeds 200,000 Wyzenbeek rubs (heavy duty)"], "Content": ["100% Vinyl (Acrylic Top Coat), 29oz.", "100% Vinyl (Acrylic Top Coat), 26oz.", "100% Vinyl (Acrylic Top Coat), 30oz."], "Finish": ["Liquid, Fade, Mildew, Bacteria, Pinking & Stain Resistant, Cold Crack -10F"], "Cleaning": ["Mild Soap & Water, Bleach Cleanable (1:10)", "Mild Soap & Water"], "Flammability tests": ["CA 117-E, UFAC Class 1, NFPA 260, FMVSS 302, IMO Part 8", "CA 117-E, UFAC Class 1, NFPA 260, FMVSS 302"], "Width": ["54 inches"], "Markets": ["Home, Contract, Outdoors, Marine & Auto", "Home, Contract, Outdoors, Marine, Auto & Healthcare"]},
+  sv:"0000000.4193295,1001000.4193045,1001000.4193266,1101100.4193227,0000000.4193037,0000000.4192948,1001000.4193031,1101100.4193131,1001000.4193297,1001001.4193034,1001000.4193025,0000000.4193237,0000000.4193173,1200000.4193047,1001000.4193029,0000000.4192950,1101100.4193132,1101100.4193133,0000000.4193292,0000000.4193235,0000000.4193044,0000000.4193138,1200000.4193174,0000000.4193172,1001000.4193023,0000000.4193135,1200000.4193048,0000000.4193139,0000000.4193269,0000000.4193136,0000000.4193293,0000000.4193294,0000000.4193268,0000000.4193041,0000000.4192968,0000000.4193233,1001000.4193030,0000000.4193236,0000000.4192955,1001000.4193024,1001001.4193036,0000000.4193230,1001000.4193032,1001000.4193028,1001001.4193035,1001001.4193170,0000000.4193271,1001000.4193296,0000000.4193140,0000000.4193039,0000000.4192956,1001000.4193299,1001000.4193054,1101100.4193228,0000000.4192949,0000000.4193137,1001001.4193171,1101100.4193229,1101100.4193134,1200000.4193176,0000000.4193232,1001000.4193027,1200000.4193046,1001000.4193033,0000000.4192951,1001000.4193053,1001000.4193264,0000000.4193270,0000000.4193042,0000000.4193043,0000000.4192965,0000000.4193263,0000000.4193038,1001000.4193298,1001000.4193265,0000000.4193040"},
+ {id:"durables-iv",name:"Durables IV",kind:"Performance fabric",tier:"performance",dir:"2023/12/",suf:"_Large-v1-300x300.jpg",rule:"name",cover:"2023/12/D3182-Pewter_Large-v1-300x300.jpg",pre:"d",
+  desc:"Performance fabric with Charlotte’s Lifeguard finish on every color, which repels liquid, stain, soil and odor. Content and durability differ by color, so open a color to see its own details.",
+  colors:"3181-ebony,3086-denim,3103-graphite,3176-steel,3182-pewter,3164-smoke,3129-fog,3093-silver,3144-flannel,3115-storm,3155-granite,3142-ash,3168-dove,3081-gun-metal,3156-charcoal,3128-slate,3089-raven,3163-iron,3114-midnight,3173-onyx,3082-licorice,3097-jet,3106-chocolate,3090-cedar,3154-cappuccino,3104-mocha,3153-tranquil,3146-umber,3098-coffee,3133-peanut,3083-chestnut,3159-pecan,3149-caramel,3096-cocoa,3088-sand,3132-walnut,3152-mahogany,3111-almond,3169-truffle,3113-bark,3162-sepia,3094-taupe,3123-camel,3119-wheat,3148-oat,3177-brass,3107-hickory,3085-praline,3183-mint-chocolate,3134-herb,3131-wintermoss,3084-pistachio,3172-moss,3175-sky,3180-cobalt,3127-aegean,3137-sapphire,3165-persian,3121-oxford,3112-blue,3170-indigo,3130-ink,3092-royal,3099-navy,3145-atlantic,3118-baltic,3100-night,3158-ocean,3138-admiral,3116-rain,3101-azure,3150-marine,3171-juniper,3120-sage,3105-olive,3143-ivy,3179-clover,3122-evergreen,3140-pine,3161-fern,3174-sprout,3157-thyme,3110-cypress,3135-leaf,3147-merlot,3080-barnwood,3124-brick,3095-burgundy,3091-sangria,3108-rust,3136-wine,3126-terracotta,3160-sienna,3151-adobe,3087-spice,3141-henna,3178-chili,3167-currant,3125-ruby,3139-watermelon",
+  specs:{"Durability": ["Exceeds 150,000 Wyzenbeek rubs (heavy duty)", "Exceeds 100,000 Wyzenbeek rubs (heavy duty)", "Exceeds 200,000 Wyzenbeek rubs (heavy duty)"], "Content": ["100% Polyester", "67% Olefin, 33% Polyester", "55% Polyester, 45% Olefin", "100% Olefin", "54% Polyester, 46% Olefin"], "Finish": ["Lifeguard Finish: Permanently Repels Liquid, Stain, Soil & Odor, Fade Resistant"], "Cleaning": ["Water Based"], "Flammability tests": ["CA 117-E, UFAC Class 1, NFPA 260"], "Width": ["54 inches"], "Markets": ["Home & Contract"]},
+  sv:"0000000.3175784,1100000.3175935,2000000.3175785,2000000.3175936,0000000.3175786,1000000.3175937,1000000.3175787,0200000.3175938,1000000.3175358,1000000.3175427,1000000.3175519,1000000.3175359,2000000.3175788,1100000.3175940,1000000.3175428,1000000.3175789,0200000.3175520,1000000.3175360,1000000.3175941,2000000.3175790,1100000.3175942,0300000.3175429,0400000.3175791,0200000.3175521,1000000.3175361,2000000.3175943,2000000.3175792,1000000.3175490,0300000.3175430,0000000.3175362,1100000.3175944,1000000.3175491,2000000.3175793,0300000.3175431,1100000.3175945,0000000.3175363,2000000.3175794,0400000.3175442,2000000.3175946,1000000.3175795,1000000.3175432,0200000.3175947,1000000.3175354,1000000.3175443,2000000.3175796,0000000.3175433,0400000.3175355,1100000.3175948,0000000.3175797,0000000.3175493,1000000.3175949,1100000.3175798,2000000.3175950,2000000.3175799,0000000.3175434,1000000.3175356,0000000.3175494,1000000.3175357,1000000.3175435,0400000.3175951,2000000.3175800,1000000.3175495,0200000.3175436,0300000.3175496,1000000.3175437,1000000.3175497,2000000.3175952,1000000.3175481,0000000.3175498,1000000.3175458,2000000.3175801,2000000.3175953,2000000.3175802,1000000.3175482,2000000.3175954,1000000.3175459,0000000.3175803,1000000.3175438,0000000.3175483,1000000.3175460,2000000.3175955,1000000.3175439,0400000.3175484,0000000.3175461,1000000.3175440,1100000.3175804,1000000.3175462,0300000.3175441,0200000.3175485,0400000.3175956,0000000.3175397,1000000.3175364,1000000.3175398,2000000.3175526,1100000.3175957,1000000.3175372,0000000.3175486,2000000.3175805,1000000.3175958,0000000.3175365"}
 ];
-books.forEach(b=>{b.cover=UP+b.cover;b.book=`${CF}/product-category/samplebooks/${b.id}/`;b.list=b.colors.split(',').map(r=>{const slug=b.pre+r,[c,...rest]=slug.split('-'),code=c.toUpperCase(),tail=rest.join('-');
-  const numeric=/^\d+$/.test(tail),label=numeric?`${code}-${tail}`:code;
-  const file=(b.fix&&b.fix[slug])||(b.dir+(b.rule==='code'?code:`${code}-${T(tail)}`)+b.suf);
-  return{code:label,name:numeric?'Pattern':T(tail).replace(/-/g,' '),img:UP+file,url:`${CF}/shop/${slug}/`}})});
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const chipCols=b=>b.list.filter((_,i)=>i%Math.ceil(b.list.length/8)===0).slice(0,8);
-const bookCard=b=>`<button class="book" data-book="${b.id}">
-  <div class="cover"><img src="${b.cover}" alt="${esc(b.name)} sample book" loading="lazy" onerror="this.remove()"><div class="chips">${chipCols(b).map(c=>`<span style="background:url('${c.img}') center/cover"></span>`).join('')}</div></div>
-  <div class="info"><h3>${esc(b.name)}</h3><div class="meta">${b.kind} · ${b.list.length} colors · from ${money(b.price)} a yard</div><div class="go">Open the book</div></div></button>`;
-const groups=[['Fabrics, from $57 a yard',b=>b.kind==='Fabric'],['Vinyls and leather looks, from $57 a yard',b=>b.kind==='Vinyl & leather look'],['Performance fabric, from $68.90 a yard',b=>b.kind==='Performance fabric']];
-document.getElementById('bookGrid').outerHTML=groups.map(([h,f])=>`<h3 class="grp">${h}</h3><div class="books">${books.filter(f).map(bookCard).join('')}</div>`).join('')+'<div id="bookGrid" hidden></div>';
-document.getElementById('books').addEventListener('click',e=>{const t=e.target.closest('.book');if(t)openBook(t.dataset.book)});
-const dlg=document.getElementById('bookDlg');
-const pick=(b,c,btn)=>{const im=document.getElementById('pickImg');im.src=c.img;im.alt=`${b.name} ${c.name}`;document.getElementById('pickName').textContent=`${c.name} (${c.code})`;document.getElementById('pickLink').href=c.url;dlg.querySelectorAll('.sw-btn').forEach(x=>x.setAttribute('aria-pressed',x===btn))};
-const openBook=id=>{const b=books.find(x=>x.id===id);if(!b)return;
-  document.getElementById('dlgTitle').textContent=b.name;
-  document.getElementById('dlgDesc').textContent=`${b.desc} Starting at ${money(b.price)} per yard.`;
-  document.getElementById('dlgSpecs').innerHTML=b.specs.map(([k,v])=>`<tr><td>${k}</td><td>${esc(v)}</td></tr>`).join('');
-  document.getElementById('dlgCount').innerHTML=`${b.list.length} colors · <a href="${b.book}" target="_blank" rel="noopener">see the book on Charlotte Fabrics</a>`;
-  const sw=document.getElementById('dlgSw');
-  sw.innerHTML=b.list.map((c,i)=>`<button class="sw-btn" data-i="${i}" aria-pressed="false"><span class="im"><img src="${c.img}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"></span><span><b>${esc(c.name)}</b><br>${c.code}</span></button>`).join('');
-  sw.onclick=e=>{const t=e.target.closest('.sw-btn');if(t)pick(b,b.list[+t.dataset.i],t)};
-  pick(b,b.list[0],sw.firstElementChild);
-  if(!dlg.open)dlg.showModal();
-  if(location.hash!=='#book-'+id)history.replaceState(null,'','#book-'+id)};
-const closeBook=()=>{if(dlg.open)dlg.close()};
-dlg.addEventListener('close',()=>{if(location.hash.startsWith('#book-'))history.replaceState(null,'','#books')});
-dlg.addEventListener('click',e=>{if(e.target===dlg)closeBook()});
-document.getElementById('dlgClose').onclick=closeBook;
-const route=()=>{const m=location.hash.match(/^#book-([a-z0-9-]+)$/);if(m)openBook(m[1])};
-window.addEventListener('hashchange',route);route();
 
+const T=s=>s.split('-').map(w=>w?w[0].toUpperCase()+w.slice(1):w).join('-');
+books.forEach(b=>{
+  b.price=PRICES[b.tier].amt; b.cover=UP+b.cover; b.book=`${CF}/product-category/samplebooks/${b.id}/`;
+  const sv=b.sv.split(','),keys=Object.keys(b.specs);
+  b.list=b.colors.split(',').map((r,i)=>{
+    const slug=b.pre+r,[c,...rest]=slug.split('-'),code0=c.toUpperCase(),tail=rest.join('-');
+    const numeric=/^\d+$/.test(tail),code=numeric?`${code0}-${tail}`:code0;
+    const file=(b.fix&&b.fix[slug])||(b.dir+(b.rule==='code'?code0:`${code0}-${T(tail)}`)+b.suf);
+    const [ix,pdf]=(sv[i]||'').split('.'),url=`${CF}/shop/${slug}/`;
+    const specs=keys.map((k,j)=>[k,ix&&ix[j]&&ix[j]!=='_'?b.specs[k][parseInt(ix[j],36)]:null]).filter(x=>x[1]);
+    return{code,name:numeric?'Pattern':T(tail).replace(/-/g,' '),img:UP+file,url,pdf:pdf?`${url}?product_pdf=${pdf}`:'',specs,book:b};
+  });
+});
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bookById=id=>books.find(b=>b.id===id);
+const findCode=(b,code)=>b.list.find(c=>c.code.toUpperCase()===String(code).toUpperCase());
+const findAnywhere=code=>{for(const b of books){const c=findCode(b,code);if(c)return c}return null};
+const hashFor=(b,c)=>'#book-'+b.id+(c?'/'+c.code:'');
+const pageBase=()=>location.protocol.startsWith('http')?location.origin+location.pathname:CANON;
+const linkFor=(b,c)=>pageBase()+hashFor(b,c);
+const quoteUrl=c=>FORM+'#source=fabric_guide'+(c?`&fabric_book=${encodeURIComponent(c.book.name)}&fabric_color=${encodeURIComponent(c.name)}&fabric_code=${encodeURIComponent(c.code)}`:'');
+const label=c=>`Charlotte Fabrics · ${c.book.name} · ${c.name} · ${c.code}`;
+
+/* keep every visible rate and count in step with the tables above */
+document.querySelectorAll('[data-price]').forEach(el=>{const p=PRICES[el.dataset.price];if(p)el.textContent=money(p.amt)});
+document.querySelectorAll('[data-count]').forEach(el=>{const b=bookById(el.dataset.count);if(b)el.textContent=b.list.length});
+
+/* image failures: show a label, leave code, links, copy and quote working */
+const markFail=img=>{const box=img.closest('.im,.sum-img,.cover,.ph');if(box)box.classList.add('fail')};
+document.addEventListener('error',e=>{if(e.target.tagName==='IMG')markFail(e.target)},true);
+document.querySelectorAll('img').forEach(im=>{if(im.complete&&im.getAttribute('src')&&im.naturalWidth===0)markFail(im)});
+
+/* ---------- book dialog ---------- */
+const dlg=$('bookDlg'),sw=$('dlgSw');
+const st={b:null,c:null,pushed:false,ret:null,scroll:null};
+const buildBook=b=>{
+  st.b=b;
+  $('dlgTitle').textContent=b.name;
+  $('dlgKind').textContent=`Charlotte Fabrics · ${b.kind} · from ${money(b.price)} per yard`;
+  $('dlgDesc').textContent=b.desc;
+  $('dlgCount').innerHTML=`${b.list.length} colors · <a class="lnk" href="${b.book}" target="_blank" rel="noopener">This book on Charlotte Fabrics</a>`;
+  sw.innerHTML=b.list.map((c,i)=>`<button class="sw-btn" type="button" data-i="${i}" aria-pressed="false"><span class="im"><img src="${c.img}" width="300" height="300" alt="" loading="lazy" decoding="async"></span><span class="sw-t"><b>${esc(c.name)}</b><br>${esc(c.code)}</span></button>`).join('');
+  $('dlgBody').scrollTop=0;
+};
+const select=c=>{
+  st.c=c;
+  const has=!!c;
+  $('pickBox').hidden=$('sumTxt').hidden=!has;
+  $('emptySel').hidden=has;
+  ['pickQuote','copyBtn','pickLink'].forEach(id=>$(id).hidden=!has);
+  $('shareBtn').hidden=!has||!navigator.share;
+  $('sumAct').querySelector('.hint').hidden=!has;
+  $('copyOut').hidden=true;
+  $('det').hidden=!has;
+  sw.querySelectorAll('.sw-btn').forEach(x=>x.setAttribute('aria-pressed',has&&st.b.list[+x.dataset.i]===c));
+  const fq=$('footQuote');
+  $('footSel').hidden=!has;
+  if(!has){fq.textContent='Get an upholstery quote';fq.href=quoteUrl(null);return}
+  $('footSelTxt').textContent=`${c.name} · ${c.code} · from ${money(c.book.price)}/yd`;
+  const box=$('pickBox'),im=$('pickImg');box.classList.remove('fail');im.src=c.img;im.alt=`${c.book.name} in ${c.name}, ${c.code}`;
+  $('pickName').textContent=c.name;
+  $('pickMeta').textContent=`Charlotte Fabrics · ${c.book.name} · ${c.code}`;
+  $('pickPrice').textContent=`A&J material price from ${money(c.book.price)} per yard`;
+  $('pickQuote').href=fq.href=quoteUrl(c);
+  fq.textContent='Quote my piece in this fabric';
+  $('pickLink').href=c.url;
+  const rows=c.specs.map(([k,v])=>`<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('');
+  const day=new Date(SPECS_CHECKED+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+  $('detBody').innerHTML=(rows?`<table class="specs"><tbody>${rows}</tbody></table><p class="src">From Charlotte Fabrics’ page for ${esc(c.code)}, checked ${day}. `:`<p class="src">Specifications for ${esc(c.code)} are on Charlotte Fabrics’ official page. `)+
+    `<a class="lnk" href="${c.url}" target="_blank" rel="noopener">Pattern page</a>${c.pdf?` · <a class="lnk" href="${c.pdf}" target="_blank" rel="noopener">Spec sheet</a>`:''}</p>`;
+};
+const notice=msg=>{const n=$('dlgNotice');n.textContent=msg||'';n.hidden=!msg};
+const render=(b,c,msg)=>{
+  if(st.b!==b||!dlg.open)buildBook(b);
+  select(c||null);notice(msg);
+  if(c){const btn=sw.querySelector(`.sw-btn[data-i="${b.list.indexOf(c)}"]`);if(btn)requestAnimationFrame(()=>btn.scrollIntoView({block:'nearest'}))}
+};
+const showMissing=msg=>{const m=$('missing');m.textContent=msg;m.hidden=!msg};
+let closing=false;
+const closeUI=()=>{
+  if(dlg.open){closing=true;dlg.close();closing=false}
+  st.b=null;st.c=null;
+  const y=st.scroll,r=st.ret;st.scroll=null;st.ret=null;
+  /* run after the browser finishes its own Back/hash handling */
+  const restore=()=>{if(y!=null)window.scrollTo(0,y);if(r&&document.contains(r))r.focus({preventScroll:true})};
+  restore();setTimeout(restore,0);
+};
+const route=()=>{
+  let h=location.hash;try{h=decodeURIComponent(h)}catch(e){}
+  const m=h.match(/^#book-([a-z0-9-]+)(?:\/([A-Za-z0-9-]+))?\/?$/i);
+  if(!m){if(st.b||dlg.open)closeUI();return}
+  let b=bookById(m[1].toLowerCase()),c=null,msg='';
+  if(!b){
+    if(st.b||dlg.open)closeUI();
+    showMissing(`We couldn’t find the sample book “${m[1]}”. Choose one of the books below.`);
+    history.replaceState(null,'','#books');$('books').scrollIntoView();$('booksTitle').focus({preventScroll:true});return;
+  }
+  showMissing('');
+  if(m[2]){
+    c=findCode(b,m[2]);
+    if(!c){const o=findAnywhere(m[2]);
+      if(o){b=o.book;c=o;history.replaceState(history.state,'',hashFor(b,c))}
+      else{msg=`We couldn’t find color code ${m[2].toUpperCase()} in ${b.name}. Choose a color below, or search all books.`;history.replaceState(history.state,'',hashFor(b))}}
+  }
+  if(st.b===b&&dlg.open&&st.c===c&&!msg)return;
+  const opening=!dlg.open;
+  render(b,c,msg);
+  if(opening){
+    st.pushed=!!(history.state&&history.state.aj==='dlg');
+    if(st.scroll==null)st.scroll=window.scrollY;
+    dlg.showModal();$('dlgTitle').focus({preventScroll:true});
+  }
+};
+const openFrom=(id,code,trigger)=>{
+  const b=bookById(id);if(!b)return;
+  st.ret=trigger||null;st.scroll=window.scrollY;
+  const c=code?findCode(b,code):null;
+  history.pushState({aj:'dlg'},'',hashFor(b,c));
+  route();
+};
+const requestClose=()=>{
+  if(st.pushed&&history.state&&history.state.aj==='dlg'){history.back();return}
+  /* landed directly on a book link: return to the books */
+  history.replaceState(null,'','#books');
+  if(!st.ret){const card=document.querySelector(`.book[data-book="${st.b&&st.b.id}"]`);
+    (card||$('books')).scrollIntoView({block:'center'});st.scroll=window.scrollY;st.ret=card||$('booksTitle');}
+  closeUI();
+};
+sw.addEventListener('click',e=>{const t=e.target.closest('.sw-btn');if(!t)return;const c=st.b.list[+t.dataset.i];select(c);notice('');history.replaceState(history.state,'',hashFor(st.b,c))});
+$('dlgClose').onclick=$('footClose').onclick=requestClose;
+/* Escape: let the browser close the dialog, then keep history in step */
+dlg.addEventListener('close',()=>{if(!closing&&st.b)requestClose()});
+dlg.addEventListener('click',e=>{if(e.target===dlg)requestClose()});
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[data-book]');
+  if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();openFrom(a.dataset.book,a.dataset.code,a);
+});
+window.addEventListener('popstate',route);
+window.addEventListener('hashchange',route);
+
+/* copy and share */
+const showCopy=(text,msg)=>{const o=$('copyOut'),t=$('copyText');o.hidden=false;t.value=text;$('copyMsg').textContent=msg;t.focus();t.select();};
+const doCopy=async fromFoot=>{
+  const c=st.c;if(!c)return;const text=`${label(c)}\n${linkFor(c.book,c)}`;
+  const ok=()=>{$('copyMsg').textContent='Copied. Paste it into your text or email to us.';if(fromFoot)$('footSelTxt').textContent='Copied. Paste it into your message.'};
+  try{if(!navigator.clipboard||!window.isSecureContext)throw 0;await navigator.clipboard.writeText(text);
+    $('copyOut').hidden=false;$('copyText').value=text;ok();}
+  catch(e){
+    showCopy(text,'Copy the text below: press and hold it (or use Ctrl+C), then paste it into your message.');
+    if(fromFoot)$('copyOut').scrollIntoView({block:'center'});
+    try{if(document.execCommand&&document.execCommand('copy'))ok()}catch(_){}
+  }
+};
+$('copyBtn').onclick=()=>doCopy(false);
+$('footCopy').onclick=()=>doCopy(true);
+$('shareBtn').onclick=async()=>{
+  const c=st.c;if(!c)return;
+  try{await navigator.share({title:'A&J Upholstery fabric choice',text:label(c),url:linkFor(c.book,c)})}
+  catch(e){if(e&&e.name!=='AbortError')doCopy(true)}
+};
+
+/* ---------- whole-catalog search ---------- */
+const q=$('q'),mat=$('mat'),results=$('results'),groups=[...document.querySelectorAll('#bookGroups .grp')];
+let limit=48;
+const norm=s=>s.toLowerCase().replace(/\s+/g,' ').trim();
+const search=()=>{
+  const raw=norm(q.value),k=mat.value,compact=raw.replace(/[\s-]/g,'');
+  groups.forEach(g=>g.hidden=!!raw||(k&&g.dataset.kind!==k));
+  if(!raw){results.innerHTML='';return}
+  const hits=[];
+  for(const b of books){if(k&&b.kind!==k)continue;const bn=b.name.toLowerCase();
+    for(const c of b.list){const code=c.code.toLowerCase(),cc=code.replace(/-/g,''),nm=c.name.toLowerCase();
+      let r=-1;
+      if(cc===compact)r=0;else if(cc.startsWith(compact)&&/\d/.test(compact))r=1;else if(nm===raw)r=2;else if(nm.includes(raw))r=3;else if(compact.length>2&&cc.includes(compact))r=4;else if(bn.includes(raw))r=5;
+      if(r>=0)hits.push([r,c]);}}
+  hits.sort((a,b)=>a[0]-b[0]);
+  if(!hits.length){results.innerHTML=`<div class="empty"><p>No colors match “${esc(q.value.trim())}”${k?` in ${esc(mat.selectedOptions[0].text.toLowerCase())}`:''}. Try a color name like navy or a code like D3182.</p><button class="btn2" type="button" data-clear>Clear filters</button></div>`;return}
+  const shown=hits.slice(0,limit);
+  results.innerHTML=`<p class="rhead"><strong>${hits.length}</strong> ${hits.length===1?'color matches':'colors match'} “${esc(q.value.trim())}”. Tap one to open it.</p><ul class="reslist">`+
+    shown.map(([,c])=>`<li><a class="res" href="${hashFor(c.book,c)}" data-book="${c.book.id}" data-code="${esc(c.code)}"><span class="im"><img src="${c.img}" width="300" height="300" alt="" loading="lazy" decoding="async"></span><span><b>${esc(c.name)}</b><br>${esc(c.code)} · ${esc(c.book.name)}</span></a></li>`).join('')+'</ul>'+
+    (hits.length>shown.length?`<button class="btn2 more" type="button" data-more>Show ${Math.min(48,hits.length-shown.length)} more</button>`:'');
+};
+q.addEventListener('input',()=>{limit=48;search()});
+mat.addEventListener('change',()=>{limit=48;search()});
+const clear=()=>{q.value='';mat.value='';limit=48;search();q.focus()};
+$('clr').onclick=clear;
+results.addEventListener('click',e=>{if(e.target.closest('[data-clear]'))clear();else if(e.target.closest('[data-more]')){limit+=48;search()}});
+document.querySelectorAll('a[data-filter]').forEach(a=>a.addEventListener('click',()=>{q.value='';mat.value='';search()}));
+
+route();
 }
 </script>
 </body>
