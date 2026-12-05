@@ -78,6 +78,44 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 footer{font-size:13px;color:var(--soft);text-align:left}
 @media(max-width:600px){.strip{height:48px}.rung{grid-template-columns:minmax(0,1fr) 6.2em}.price{font-size:22px}.logo small{display:none}}
 @media(prefers-reduced-motion:reduce){.strip{transition:none}}
+.books{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.book{all:unset;cursor:pointer;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.book:hover,.book:focus-visible{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.12);border-color:var(--gold)}
+.book .cover{aspect-ratio:4/3;background:#2a2725;position:relative;overflow:hidden}
+.book .cover img{width:100%;height:100%;object-fit:cover;display:block}
+.book .chips{position:absolute;left:0;right:0;bottom:0;display:flex;height:22%}
+.book .chips span{flex:1}
+.book .info{padding:16px 18px 18px;display:grid;gap:4px}
+.book h3{margin:0;font:700 26px/1.1 "Cormorant Garamond",Georgia,serif}
+.book .meta{font-size:14px;color:var(--soft)}
+.book .go{font-size:14px;font-weight:600;color:var(--gold);margin-top:6px}
+dialog{border:0;padding:0;border-radius:8px;width:min(1000px,94vw);max-height:90vh;background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(10,9,8,.6)}
+.dlg{display:grid;max-height:90vh;grid-template-rows:auto minmax(0,1fr)}
+.dhead{display:flex;gap:16px;justify-content:space-between;align-items:start;padding:20px 22px 14px;border-bottom:1px solid var(--line)}
+.dhead h3{margin:0;font:700 34px/1.05 "Cormorant Garamond",Georgia,serif}
+.dhead p{margin:6px 0 0;font-size:15px;color:var(--soft);max-width:62ch}
+.x{all:unset;cursor:pointer;font-size:26px;line-height:1;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;flex:none}
+.x:hover{background:var(--card)}
+.dbody{overflow:auto;padding:18px 22px 24px;display:grid;gap:20px}
+@media(min-width:820px){.dbody{grid-template-columns:minmax(0,300px) minmax(0,1fr);align-items:start}.pick{position:sticky;top:0}}
+.pick{display:grid;gap:10px}
+.pick .big{aspect-ratio:1;border-radius:6px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.pick .big img{width:100%;height:100%;object-fit:cover;display:block}
+.pick h4{margin:0;font:700 24px/1.1 "Cormorant Garamond",Georgia,serif}
+.pick .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-size:14px;font-weight:600}
+.pick .btn:hover{background:var(--gold);color:#fff}
+.specs{font-size:14px;width:100%}
+.specs td{padding:6px 4px;vertical-align:top}
+.specs td:first-child{color:var(--soft);white-space:nowrap;padding-right:12px}
+.swatches{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}
+.sw-btn{all:unset;cursor:pointer;display:grid;gap:4px;font-size:12px;line-height:1.25;text-align:center}
+.sw-btn .im{aspect-ratio:1;border-radius:4px;overflow:hidden;background:var(--card);border:2px solid transparent}
+.sw-btn img{width:100%;height:100%;object-fit:cover;display:block}
+.sw-btn:hover .im,.sw-btn:focus-visible .im{border-color:var(--soft)}
+.sw-btn[aria-pressed=true] .im{border-color:var(--gold)}
+.sw-btn b{font-weight:600}
+.count{font-size:14px;color:var(--soft);margin:0 0 10px}
 </style>
 </head>
 <body>
@@ -97,7 +135,7 @@ footer{font-size:13px;color:var(--soft);text-align:left}
 <header class="top band">
   <div class="wrap">
     <div class="logo">A<b>&amp;</b>J <small>UPHOLSTERY</small></div>
-    <nav><a href="#prices">Prices</a><a href="#fabrics">Fabrics</a><a href="#yardage">How much you need</a><a href="#visit">Visit the shop</a></nav>
+    <nav><a href="#prices">Prices</a><a href="#fabrics">Fabrics</a><a href="#books">Sample books</a><a href="#yardage">How much you need</a><a href="#visit">Visit the shop</a></nav>
   </div>
 </header>
 
@@ -126,6 +164,33 @@ footer{font-size:13px;color:var(--soft);text-align:left}
       <div class="grid" id="cards"></div>
     </div>
   </section>
+
+  <section class="band" id="books" style="padding-top:0">
+    <div class="wrap">
+      <h2>Sample books</h2>
+      <p class="lead" style="margin:0 0 24px">Open a book to see every color, the specs and how it holds up. Tap a color to see it up close.</p>
+      <div class="books" id="bookGrid"></div>
+      <p class="note">Want something else? We carry the full Charlotte Fabrics line. <a href="https://www.charlottefabrics.com/product-category/samplebooks/" target="_blank" rel="noopener">Browse all their sample books</a> and send us the name of the one you like.</p>
+    </div>
+  </section>
+
+  <dialog id="bookDlg" aria-labelledby="dlgTitle">
+    <div class="dlg">
+      <div class="dhead">
+        <div><h3 id="dlgTitle"></h3><p id="dlgDesc"></p></div>
+        <button class="x" id="dlgClose" aria-label="Close">&times;</button>
+      </div>
+      <div class="dbody">
+        <div class="pick">
+          <div class="big"><img id="pickImg" alt=""></div>
+          <h4 id="pickName"></h4>
+          <a class="btn" id="pickLink" href="#" target="_blank" rel="noopener">See this color on Charlotte Fabrics</a>
+          <table class="specs"><tbody id="dlgSpecs"></tbody></table>
+        </div>
+        <div><p class="count" id="dlgCount"></p><div class="swatches" id="dlgSw"></div></div>
+      </div>
+    </div>
+  </dialog>
 
   <section class="band" id="yardage" style="padding-top:0">
     <div class="wrap split">
@@ -179,11 +244,11 @@ const fabrics=[
  {id:'performance',name:'Performance fabric (Durables IV)',price:68.90,unit:'yd',pat:'p-perf',
   about:'Heavy-duty fabric treated to resist stains, liquid and odor. Holds up much better with dogs and kids.',
   best:['Homes with dogs','Everyday family furniture','Stain and spill resistant'],
-  links:[['See the full book',CF+'/book/durables-iv/',1],['Pewter',CF+'/shop/d3182-pewter/'],['Ash',CF+'/shop/d3142-ash/']]},
+  links:[['Open the sample book','#book-durables-iv',1],['Pewter',CF+'/shop/d3182-pewter/'],['Ash',CF+'/shop/d3142-ash/']]},
  {id:'velvet',name:'Velvet (Sueded Velvet)',price:72.90,unit:'yd',pat:'g-velvet',
   about:'Soft, rich velvet with a suede-like feel. Beautiful on tufted chairs, headboards and accent pieces.',
   best:['Tufted and accent chairs','Headboards and pillows','Rich, luxury look'],
-  links:[['See all colors',CF+'/product-category/samplebooks/sueded-velvet/',1],['Fawn',CF+'/shop/d4512-fawn/'],['Tan',CF+'/shop/d4497-tan/'],['Khaki',CF+'/shop/d4498-khaki/'],['Bark',CF+'/shop/d4508-bark/'],['Pewter',CF+'/shop/d4522-pewter/'],['Espresso',CF+'/shop/d4509-espresso/']]},
+  links:[['Open the sample book','#book-sueded-velvet',1],['Fawn',CF+'/shop/d4512-fawn/'],['Tan',CF+'/shop/d4497-tan/'],['Khaki',CF+'/shop/d4498-khaki/'],['Bark',CF+'/shop/d4508-bark/'],['Pewter',CF+'/shop/d4522-pewter/'],['Espresso',CF+'/shop/d4509-espresso/']]},
  {id:'leather',name:'Genuine leather',price:300,unit:'hide',perYd:120,pat:'p-leather',
   about:'Real leather hides. About 2.5 yards of coverage per hide, so roughly $120 per yard.',
   best:['Sofas and club chairs','Ages beautifully','Premium, long-lasting'],links:[]}
@@ -200,7 +265,7 @@ document.getElementById('ladder').innerHTML=fabrics.map(f=>{
 }).join('');
 
 document.getElementById('cards').innerHTML=fabrics.map(f=>{
-  const links=f.links.length?f.links.map(([t,u,m])=>`<a class="${m?'main':''}" href="${u}" target="_blank" rel="noopener">${t}</a>`).join(''):`<span class="shop">Samples available at our shop</span>`;
+  const links=f.links.length?f.links.map(([t,u,m])=>`<a class="${m?'main':''}" href="${u}"${u[0]==='#'?'':' target="_blank" rel="noopener"'}>${t}</a>`).join(''):`<span class="shop">Samples available at our shop</span>`;
   return `<article class="card" id="${f.id}"><div class="sw">${sw(f.pat)}</div><div class="body">
     <h3>${f.name}</h3><div class="p">Starting at ${money(f.price)} per ${f.unit}</div>
     <p>${f.about}</p><ul>${f.best.map(b=>`<li>${b}</li>`).join('')}</ul>
@@ -208,6 +273,48 @@ document.getElementById('cards').innerHTML=fabrics.map(f=>{
 }).join('');
 
 const pieces=[['Dining chair (seat and back)',1.5],['Club or accent chair',6],['Ottoman',3],['Loveseat',12],['Sofa with cushions',16],['Large sectional',45]];
+const UP=CF+'/wp-content/uploads/';
+const books=[
+ {id:'durables-iv',name:'Durables IV',price:68.90,
+  desc:'Heavy-duty performance fabric with a permanent stain, liquid and odor repelling finish. Our top pick for homes with dogs and kids.',
+  cover:UP+'2025/09/Durables-IV-1.png',img:(c,n)=>`${UP}2023/12/${c}-${n}_Large-v1-300x300.jpg`,
+  specs:[['Durability','Exceeds 150,000 double rubs (heavy duty)'],['Finish','Lifeguard: permanently repels liquid, stain, soil and odor. Fade resistant'],['Content','100% polyester'],['Width','54 inches'],['Cleaning','Water based'],['Fire rating','CA 117-E, UFAC Class 1, NFPA 260'],['Use','Home and commercial']],
+  book:CF+'/product-category/samplebooks/durables-iv/',
+  colors:'D3181 Ebony,D3086 Denim,D3103 Graphite,D3176 Steel,D3182 Pewter,D3164 Smoke,D3129 Fog,D3093 Silver,D3144 Flannel,D3115 Storm,D3155 Granite,D3142 Ash,D3168 Dove,D3081 Gun Metal,D3156 Charcoal,D3128 Slate,D3089 Raven,D3163 Iron,D3114 Midnight,D3173 Onyx,D3082 Licorice,D3097 Jet,D3106 Chocolate,D3090 Cedar,D3154 Cappuccino,D3104 Mocha,D3153 Tranquil,D3146 Umber,D3098 Coffee,D3133 Peanut,D3083 Chestnut,D3159 Pecan,D3149 Caramel,D3096 Cocoa,D3088 Sand,D3132 Walnut,D3152 Mahogany,D3111 Almond,D3169 Truffle,D3113 Bark,D3162 Sepia,D3094 Taupe,D3123 Camel,D3119 Wheat,D3148 Oat,D3177 Brass,D3107 Hickory,D3085 Praline,D3183 Mint Chocolate,D3134 Herb,D3131 Wintermoss,D3084 Pistachio,D3172 Moss,D3175 Sky,D3180 Cobalt,D3127 Aegean,D3137 Sapphire,D3165 Persian,D3121 Oxford,D3112 Blue,D3170 Indigo,D3130 Ink,D3092 Royal,D3099 Navy,D3145 Atlantic,D3118 Baltic,D3100 Night,D3158 Ocean,D3138 Admiral,D3116 Rain,D3101 Azure,D3150 Marine,D3171 Juniper,D3120 Sage,D3105 Olive,D3143 Ivy,D3179 Clover,D3122 Evergreen,D3140 Pine,D3161 Fern,D3174 Sprout,D3157 Thyme,D3110 Cypress,D3135 Leaf,D3147 Merlot,D3080 Barnwood,D3124 Brick,D3095 Burgundy,D3091 Sangria,D3108 Rust,D3136 Wine,D3126 Terracotta,D3160 Sienna,D3151 Adobe,D3087 Spice,D3141 Henna,D3178 Chili,D3167 Currant,D3125 Ruby,D3139 Watermelon'},
+ {id:'sueded-velvet',name:'Sueded Velvet',price:72.90,
+  desc:'Smooth, supple velvet with a soft suede-like touch. Elegant on tufted chairs, headboards and accent pieces.',
+  cover:UP+'2024/06/Sueded-Velvet-Hero-Summer-2024.jpg',img:(c,n)=>`${UP}2024/06/${c}-${n}_Large-700x700.jpg`,
+  specs:[['Durability','Exceeds 110,000 double rubs (heavy duty)'],['Finish','Fade resistant'],['Content','100% polyester, fleece backing'],['Width','54 inches'],['Cleaning','Solvent based'],['Fire rating','CA 117-E, UFAC Class 1, NFPA 260'],['Use','Home and commercial']],
+  book:CF+'/product-category/samplebooks/sueded-velvet/',
+  colors:'D4493 Crimson,D4494 Linen,D4495 Vanilla,D4496 Custard,D4497 Tan,D4498 Khaki,D4499 Camel,D4500 Ochre,D4501 Ginger,D4502 Salsa,D4503 Adobe,D4504 Blush,D4505 Cranberry,D4506 Cinnamon,D4507 Cocoa,D4508 Bark,D4509 Espresso,D4510 Cotton,D4511 Pearl,D4512 Fawn,D4513 Dove,D4514 Sage,D4515 Eucalyptus,D4516 Dill,D4517 Pine,D4518 Lagoon,D4519 Chambray,D4520 Aegean,D4521 Navy,D4522 Pewter,D4523 Charcoal,D4524 Caviar'}
+];
+books.forEach(b=>{b.list=b.colors.split(',').map(s=>{const i=s.indexOf(' '),code=s.slice(0,i),name=s.slice(i+1),dash=name.replace(/ /g,'-');return{code,name,img:b.img(code,dash),url:`${CF}/shop/${(code+'-'+dash).toLowerCase()}/`}})});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const chipCols=b=>b.list.filter((_,i)=>i%Math.ceil(b.list.length/8)===0).slice(0,8);
+document.getElementById('bookGrid').innerHTML=books.map(b=>`<button class="book" data-book="${b.id}">
+  <div class="cover"><img src="${b.cover}" alt="${esc(b.name)} sample book" loading="lazy" onerror="this.remove()"><div class="chips">${chipCols(b).map(c=>`<span style="background:url('${c.img}') center/cover"></span>`).join('')}</div></div>
+  <div class="info"><h3>${esc(b.name)}</h3><div class="meta">${b.list.length} colors · starting at ${money(b.price)} per yard</div><div class="go">Open the book</div></div></button>`).join('');
+const dlg=document.getElementById('bookDlg');
+const pick=(b,c,btn)=>{const im=document.getElementById('pickImg');im.src=c.img;im.alt=`${b.name} ${c.name}`;document.getElementById('pickName').textContent=`${c.name} (${c.code})`;document.getElementById('pickLink').href=c.url;dlg.querySelectorAll('.sw-btn').forEach(x=>x.setAttribute('aria-pressed',x===btn))};
+const openBook=id=>{const b=books.find(x=>x.id===id);if(!b)return;
+  document.getElementById('dlgTitle').textContent=b.name;
+  document.getElementById('dlgDesc').textContent=`${b.desc} Starting at ${money(b.price)} per yard.`;
+  document.getElementById('dlgSpecs').innerHTML=b.specs.map(([k,v])=>`<tr><td>${k}</td><td>${esc(v)}</td></tr>`).join('');
+  document.getElementById('dlgCount').innerHTML=`${b.list.length} colors · <a href="${b.book}" target="_blank" rel="noopener">see the book on Charlotte Fabrics</a>`;
+  const sw=document.getElementById('dlgSw');
+  sw.innerHTML=b.list.map((c,i)=>`<button class="sw-btn" data-i="${i}" aria-pressed="false"><span class="im"><img src="${c.img}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"></span><span><b>${esc(c.name)}</b><br>${c.code}</span></button>`).join('');
+  sw.onclick=e=>{const t=e.target.closest('.sw-btn');if(t)pick(b,b.list[+t.dataset.i],t)};
+  pick(b,b.list[0],sw.firstElementChild);
+  if(!dlg.open)dlg.showModal();
+  if(location.hash!=='#book-'+id)history.replaceState(null,'','#book-'+id)};
+const closeBook=()=>{if(dlg.open)dlg.close()};
+dlg.addEventListener('close',()=>{if(location.hash.startsWith('#book-'))history.replaceState(null,'','#books')});
+dlg.addEventListener('click',e=>{if(e.target===dlg)closeBook()});
+document.getElementById('dlgClose').onclick=closeBook;
+document.getElementById('bookGrid').onclick=e=>{const t=e.target.closest('.book');if(t)openBook(t.dataset.book)};
+const route=()=>{const m=location.hash.match(/^#book-([a-z0-9-]+)$/);if(m)openBook(m[1])};
+window.addEventListener('hashchange',route);route();
+
 document.getElementById('yd').innerHTML=pieces.map(([p,y])=>`<tr><td>${p}</td><td class="n">about ${y} yd</td><td class="n">about ${money(Math.round(y*42.9))}</td></tr>`).join('');
 }
 </script>
