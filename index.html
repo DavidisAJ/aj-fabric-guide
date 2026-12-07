@@ -215,7 +215,7 @@ body:has(#bookDlg[open]){overflow:hidden}
 .home-collections-head { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 20px; }
 .home-collections-head h2 { margin:0; font-size:clamp(27px,3vw,36px); }
 .home-collections-head a { display:inline-flex; align-items:center; min-height:44px; gap:6px; font-size:14px; font-weight:600; text-underline-offset:4px; }
-.home-collections ul { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; padding:0; margin:14px 0 0; list-style:none; }
+.home-collections ul { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; padding:0; margin:14px 0 0; list-style:none; }
 .collection-link { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; align-content:center; height:100%; gap:10px 14px; padding:16px; border:1px solid var(--control-edge); border-radius:6px; background:var(--bg); text-decoration:none; }
 .collection-link strong,.collection-link small { display:block; }
 .collection-link small { margin-top:2px; color:var(--soft); font-size:13px; }
@@ -310,7 +310,7 @@ a[href^="https://form.typeform.com/to/"]:is(:hover,:focus-visible),
 .top nav a { opacity:1; }
 .top .screen-link { display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:6px 11px;border:1px solid #786f63;border-radius:5px; }
 .top .screen-link:hover { border-color:#d4a94f; }
-.back-link, .home-collections-head .action-cue, #allBooksLink .action-cue { text-decoration:none; min-height:44px; }
+.back-link, .home-collections-head .action-cue, #allBooksLink .action-cue, #featuredBooksLink .action-cue { text-decoration:none; min-height:44px; }
 .back-link .arrow { transform:rotate(180deg); }
 @media(max-width:420px){.hero-actions a{padding-inline:10px;font-size:14px}.dhead a.header-quote{padding-inline:8px;font-size:13px}}
 </style>
@@ -361,6 +361,7 @@ a[href^="https://form.typeform.com/to/"]:is(:hover,:focus-visible),
         <li><a class="collection-link" href="#designer-books"><span><strong>Designer fabrics &amp; vinyl</strong><small>From $57 per yard</small></span><span class="action-cue">View books <span class="arrow" aria-hidden="true"></span></span></a></li>
         <li><a class="collection-link" href="#book-ultrahyde-pro-ii"><span><strong>High-performance vinyl</strong><small>From $58 per yard</small></span><span class="action-cue">View colors <span class="arrow" aria-hidden="true"></span></span></a></li>
         <li><a class="collection-link" href="#book-durables-iv"><span><strong>Performance fabric</strong><small>From $68.90 per yard</small></span><span class="action-cue">View colors <span class="arrow" aria-hidden="true"></span></span></a></li>
+        <li><a class="collection-link" href="#charlotte-collections"><span><strong>More Charlotte collections</strong><small>Explore selected colors and patterns</small></span><span class="action-cue">View books <span class="arrow" aria-hidden="true"></span></span></a></li>
       </ul>
     </div>
   </section>
@@ -411,7 +412,8 @@ a[href^="https://form.typeform.com/to/"]:is(:hover,:focus-visible),
     <div class="wrap">
       <p class="page-path"><a class="action-cue back-link" href="#guide"><span class="arrow" aria-hidden="true"></span> Fabric guide home</a></p>
       <h1 id="libraryTitle">Sample books</h1>
-      <p class="lead" id="libraryIntro" style="margin:0 0 24px">Open a book to see every color, the specs and how it holds up. Tap a color to see it up close.</p>
+      <p class="lead" id="libraryIntro" style="margin:0 0 24px">Choose a book, then tap a swatch to see it up close, check its specs or request a quote.</p>
+      <p class="note" id="featuredBooksLink" hidden><a class="action-cue" href="#charlotte-collections">Explore more Charlotte collections <span class="arrow" aria-hidden="true"></span></a></p>
       <p class="note" id="allBooksLink" hidden><a class="action-cue" href="#books">View all sample books <span class="arrow" aria-hidden="true"></span></a></p>
       <div id="projectBrowseTools">
         <div class="project-filters" id="projectFilters" role="group" aria-label="Filter sample books by project"></div>
@@ -596,12 +598,125 @@ const books=[
   pre:'v',colors:'1031-turquoise,1045-navy,1055-cotton,1002-porcelain,1070-frost,1018-chalk,1058-putty,1001-dove,1059-ash,1064-zinc,1048-sterling,1025-fog,1071-platinum,1074-silver,1054-dolphin,1036-smoke,1003-flint,1005-steel,1024-gunmetal,1010-shadow,1043-lead,1019-charcoal,1073-carbon,1069-raven,1044-onyx,1009-ebony,1076-black,1021-midnight,1035-twilight,1011-indigo,1026-navy,1029-harbor,1033-ocean,1034-sky,1016-bluejay,1014-artic-blue,1056-cobalt,1022-parrot,1015-pearl,1046-apple,1068-white,1008-sugar,1060-snow,1052-rice,1066-ivory,1065-cream,1040-beige,1057-parchment,1023-vanilla,1030-buttermilk,1041-sand,1063-fawn,1049-wheat,1004-oat,1027-alabaster,1013-tan,1067-latte,1006-hazelwood,1007-mushroom,1075-taupe,1012-hazelnut,1050-chocolate,1072-camel,1062-brandy,1042-honey,1047-flax,1051-spice,1038-copper,1037-walnut,1039-garnet,1017-burgundy,1020-crimson,1028-tomato,1061-cherry,1053-pumpkin,1032-sunglow'},
  {id:'durables-iv',name:'Durables IV',kind:'Performance fabric',price:68.90,dir:'2023/12/',suf:'_Large-v1-300x300.jpg',rule:'name',cover:'2025/09/Durables-IV-1.png',
   desc:"Heavy-duty performance fabric. Every color has Charlotte's Lifeguard finish, which repels liquid, stain, soil and odor. Durability and content vary by color, so check the specs for the color you pick.",
-  pre:'d',colors:'3181-ebony,3086-denim,3103-graphite,3176-steel,3182-pewter,3164-smoke,3129-fog,3093-silver,3144-flannel,3115-storm,3155-granite,3142-ash,3168-dove,3081-gun-metal,3156-charcoal,3128-slate,3089-raven,3163-iron,3114-midnight,3173-onyx,3082-licorice,3097-jet,3106-chocolate,3090-cedar,3154-cappuccino,3104-mocha,3153-tranquil,3146-umber,3098-coffee,3133-peanut,3083-chestnut,3159-pecan,3149-caramel,3096-cocoa,3088-sand,3132-walnut,3152-mahogany,3111-almond,3169-truffle,3113-bark,3162-sepia,3094-taupe,3123-camel,3119-wheat,3148-oat,3177-brass,3107-hickory,3085-praline,3183-mint-chocolate,3134-herb,3131-wintermoss,3084-pistachio,3172-moss,3175-sky,3180-cobalt,3127-aegean,3137-sapphire,3165-persian,3121-oxford,3112-blue,3170-indigo,3130-ink,3092-royal,3099-navy,3145-atlantic,3118-baltic,3100-night,3158-ocean,3138-admiral,3116-rain,3101-azure,3150-marine,3171-juniper,3120-sage,3105-olive,3143-ivy,3179-clover,3122-evergreen,3140-pine,3161-fern,3174-sprout,3157-thyme,3110-cypress,3135-leaf,3147-merlot,3080-barnwood,3124-brick,3095-burgundy,3091-sangria,3108-rust,3136-wine,3126-terracotta,3160-sienna,3151-adobe,3087-spice,3141-henna,3178-chili,3167-currant,3125-ruby,3139-watermelon'}
+  pre:'d',colors:'3181-ebony,3086-denim,3103-graphite,3176-steel,3182-pewter,3164-smoke,3129-fog,3093-silver,3144-flannel,3115-storm,3155-granite,3142-ash,3168-dove,3081-gun-metal,3156-charcoal,3128-slate,3089-raven,3163-iron,3114-midnight,3173-onyx,3082-licorice,3097-jet,3106-chocolate,3090-cedar,3154-cappuccino,3104-mocha,3153-tranquil,3146-umber,3098-coffee,3133-peanut,3083-chestnut,3159-pecan,3149-caramel,3096-cocoa,3088-sand,3132-walnut,3152-mahogany,3111-almond,3169-truffle,3113-bark,3162-sepia,3094-taupe,3123-camel,3119-wheat,3148-oat,3177-brass,3107-hickory,3085-praline,3183-mint-chocolate,3134-herb,3131-wintermoss,3084-pistachio,3172-moss,3175-sky,3180-cobalt,3127-aegean,3137-sapphire,3165-persian,3121-oxford,3112-blue,3170-indigo,3130-ink,3092-royal,3099-navy,3145-atlantic,3118-baltic,3100-night,3158-ocean,3138-admiral,3116-rain,3101-azure,3150-marine,3171-juniper,3120-sage,3105-olive,3143-ivy,3179-clover,3122-evergreen,3140-pine,3161-fern,3174-sprout,3157-thyme,3110-cypress,3135-leaf,3147-merlot,3080-barnwood,3124-brick,3095-burgundy,3091-sangria,3108-rust,3136-wine,3126-terracotta,3160-sienna,3151-adobe,3087-spice,3141-henna,3178-chili,3167-currant,3125-ruby,3139-watermelon'},
+  {
+    id: "herringbone", name: "Herringbone", kind: "Herringbone weave",
+    desc: "A fine zigzag adds texture to a plain sofa or dining chair. Try Peacock for a bolder look or Biscuit for a quieter one.",
+    projects: ["sofas", "dining"],
+    dir: "2023/12/", suf: "_Large-v1-300x300.jpg", rule: "name",
+    highlights: [
+      ["d2874-peacock", 3133823], ["d2895-biscuit", 3134028], ["d2873-cotton", 3134060],
+      ["d2885-mocha", 3134062], ["d2872-coral", 3133866], ["d2868-wine", 3134102],
+      ["d2866-bronze", 3134099], ["d2882-marine", 3133892], ["d2891-sage", 3133896],
+      ["d2889-pewter", 3133898], ["d2897-charcoal", 3133954], ["d2893-raven", 3133955]
+    ]
+  },
+  {
+    id: "studio-velvet", name: "Studio Velvet", kind: "Velvet",
+    desc: "Compare jewel tones and pale neutrals for a tufted back or lounge chair. Look at the fabric from both directions to see how the velvet catches the light.",
+    projects: ["sofas", "dining"],
+    dir: "2025/09/", suf: "_Large-300x300.jpg", rule: "code",
+    highlights: [
+      ["d4770-peacock", 4192997], ["d4735-ivory", 4192942], ["d4744-sandstone", 4192981],
+      ["d4750-mushroom", 4192984], ["d4757-pewter", 4193251], ["d4758-onyx", 4192991],
+      ["d4754-chestnut", 4192989], ["d4759-saffron", 4193252], ["d4743-sage", 4193244],
+      ["d4745-navy", 4193245], ["d4763-wine", 4193254], ["d4740-blush", 4192979]
+    ]
+  },
+  {
+    id: "vintage-garden", name: "Vintage Garden", kind: "Florals and damasks",
+    desc: "Leaf trails, florals and damasks offer different pattern scales. Compare Blue Bloom with Green Petite when choosing a print for a smaller chair.",
+    projects: ["sofas", "dining"],
+    dir: "2023/12/", suf: "_Large-v1-300x300.jpg", rule: "name",
+    fix: {"d3558-gold-diamond": "2023/12/D3558-Gold-Diamond_Large-v1-700x706.jpg"},
+    highlights: [
+      ["d3592-blue-bloom", 3228938], ["d3558-gold-diamond", 3228916], ["d3588-honey-vine", 3229253],
+      ["d3555-pearl-floral", 3228871], ["d3566-cream-damask", 3228873], ["d3596-green-petite", 3228988],
+      ["d3584-olive-paisley", 3228915], ["d3557-indigo-diamond", 3228918], ["d3575-indigo-pineapple", 3228939],
+      ["d3553-red-floral", 3228863], ["d3585-ruby-vine", 3228882], ["d3565-merlot-damask", 3228984]
+    ]
+  },
+  {
+    id: "patio-prints", name: "Patio Prints", kind: "Outdoor prints",
+    desc: "Prints for patio cushions and outdoor seating. Compare the scale of a pattern across the seat and back before choosing one for a cushion set.",
+    projects: ["dining"],
+    dir: "2023/12/", suf: "_Large-v1-300x300.jpg", rule: "name",
+    highlights: [
+      ["d2477-teal", 3017006], ["d2466-fern", 3016999], ["d2492-olive", 3016968],
+      ["d2508-capri", 3016972], ["d2514-navy", 3017007], ["d2488-aegean", 3017005],
+      ["d2470-cardinal", 3017014], ["d2483-sand", 3017017], ["d2484-haze", 3017013],
+      ["d2487-acorn", 3017016], ["d2500-onyx", 3017019], ["d2464-ash", 3016992]
+    ]
+  },
+  {
+    id: "crypton-mid-century", name: "Crypton Mid Century", kind: "Performance weave",
+    desc: "Start with Sienna, Ochre or Adriatic for a mid-century chair or banquette. Open the selected pattern for its cleaning instructions.",
+    projects: ["sofas", "dining", "commercial"],
+    dir: "2025/02/", suf: "_Large-300x300.jpg", rule: "code",
+    highlights: [
+      ["d4689-sienna", 4125507], ["d4681-snow", 4125502], ["d4661-cotton", 4125492],
+      ["d4694-fossil", 4125590], ["d4673-adriatic", 4125498], ["d4669-peacock", 4125496],
+      ["d4665-eucalyptus", 4125494], ["d4667-pecan", 4125495], ["d4686-rust", 4125586],
+      ["d4678-berry", 4125582], ["d4674-ochre", 4125574], ["d4666-prussian", 4125570]
+    ]
+  },
+  {
+    id: "southwest", name: "Southwest", kind: "Southwestern patterns",
+    desc: "Desert colors and contrasting motifs give a chair back or bench cushion a focal point. Compare Sedona, Sandstone and Turquoise side by side.",
+    projects: ["sofas", "dining"],
+    dir: "2023/12/", suf: "_Large-v1-300x300.jpg", rule: "name",
+    highlights: [
+      ["d2017-sedona", 2955165], ["d2022-clay", 2954828], ["d2028-sandstone", 2954842],
+      ["d2025-azure", 2954833], ["d2021-gecko", 2954831], ["d2030-bluestone", 2954843],
+      ["d2002-chili", 2954928], ["d2001-desert", 2954799], ["d2031-indigo", 2954849],
+      ["d2011-jade", 2955163], ["d2014-turquoise", 2954959], ["d2015-pottery-stripe", 2955164]
+    ]
+  },
+  {
+    id: "casual-linen", name: "Casual Linen", kind: "Linen-look weave",
+    desc: "Linen-look upholstery for slipcovered pieces or a tailored sofa. Seaglass, Oat and Peppercorn give the same piece very different moods.",
+    projects: ["sofas", "dining"],
+    dir: "2023/12/", suf: "_Large-v1-300x300.jpg", rule: "name",
+    highlights: [
+      ["d3962-seaglass", 3278391], ["d3943-cotton", 3278294], ["d3973-oat", 3278277],
+      ["d3982-peppercorn", 3278272], ["d3979-stone", 3278584], ["d3957-haze", 3278390],
+      ["d3981-wheat", 3278296], ["d3938-apricot", 3278278], ["d3964-mineral", 3278392],
+      ["d3975-sky", 3278301], ["d3947-peony", 3278280], ["d3983-dusty-lilac", 3278430]
+    ]
+  },
+  {
+    id: "chenille-textures-ii", name: "Chenille Textures II", kind: "Textured chenille",
+    desc: "Chenille adds a soft, textured surface to sofa cushions and upholstered backs. Compare Sugarcane and Fawn with deeper colors like Ink and Pine.",
+    projects: ["sofas"],
+    dir: "2023/12/", suf: "_Large-v1-300x300.jpg", rule: "name",
+    highlights: [
+      ["d2625-aegean", 3133988], ["d2627-sugarcane", 3133953], ["d2648-fawn", 3133769],
+      ["d2635-silver", 3133984], ["d2628-onyx", 3133987], ["d2641-ink", 3133797],
+      ["d2629-peacock", 3134021], ["d2636-pine", 3134023], ["d2634-olive", 3134024],
+      ["d2632-cider", 3134025], ["d2630-blush", 3133803], ["d2647-pomegranate", 3133804]
+    ]
+  }
 ];
-books.forEach(b=>{b.cover=UP+b.cover;b.book=`${CF}/product-category/samplebooks/${b.id}/`;b.list=b.colors.split(',').map(r=>{const slug=b.pre+r,[c,...rest]=slug.split('-'),code=c.toUpperCase(),tail=rest.join('-');
-  const numeric=/^\d+$/.test(tail),label=numeric?`${code}-${tail}`:code;
-  const file=(b.fix&&b.fix[slug])||(b.dir+(b.rule==='code'?code:`${code}-${T(tail)}`)+b.suf);
-  return{code:label,name:numeric?'Pattern':T(tail).replace(/-/g,' '),img:UP+file,url:`${CF}/shop/${slug}/`}})});
+for (const book of books) {
+  book.book = `${CF}/product-category/samplebooks/${book.id}/`;
+  const entries = book.highlights ?? book.colors.split(',').map(color => [book.pre + color]);
+  book.list = entries.map(([slug, sheetId]) => {
+    const [prefix, ...words] = slug.split('-');
+    const code = prefix.toUpperCase();
+    const tail = words.join('-');
+    const numeric = /^\d+$/.test(tail);
+    const stem = book.rule === 'code' ? code : `${code}-${T(tail)}`;
+    const image = book.fix?.[slug] ?? book.dir + stem + book.suf;
+    return {
+      code: numeric ? `${code}-${tail}` : code,
+      name: numeric ? 'Pattern' : T(tail).replaceAll('-', ' '),
+      img: UP + image,
+      url: `${CF}/shop/${slug}/`,
+      sheetId
+    };
+  });
+  book.cover = book.cover ? UP + book.cover : book.list[0].img.replace('-300x300.', '-700x700.');
+}
 
 // Verified on 2026-12-04. Each color stores its Charlotte Fabrics spec sheet ID
 // followed by one value index for each field below. A null index omits that row.
@@ -1341,7 +1456,10 @@ function renderColorSpecs(book, color) {
   const record = verifiedColorSpecs[book.id]?.[color.code];
   const pageLink = `<a href="${esc(color.url)}" target="_blank" rel="noopener">Pattern page</a>`;
   if (!record) {
-    source.innerHTML = pageLink;
+    const details = `<a href="${esc(color.url)}" target="_blank" rel="noopener">View Charlotte Fabrics’ specifications for ${esc(color.code)}</a>`;
+    source.innerHTML = color.sheetId
+      ? `${details} · <a href="${esc(color.url)}?product_pdf=${color.sheetId}" target="_blank" rel="noopener">Download spec sheet</a>`
+      : details;
     return;
   }
 
@@ -1404,10 +1522,24 @@ document.getElementById('cards').innerHTML = fabrics.map(fabric => {
     <div class="links">${actions}</div></article>`;
 }).join('');
 
-const bookCard=b=>`<a class="book" id="open-book-${b.id}" data-book="${b.id}" href="#book-${b.id}">
-  <div class="cover"><img data-src="${b.cover}" width="400" height="300" alt="${esc(b.name)} sample book" decoding="async"></div>
-  <div class="info"><h3>${esc(b.name)}</h3><div class="meta">${b.kind} · from ${money(b.price)} a yard</div><span class="go action-cue">View ${b.list.length} ${b.list[0].name === 'Pattern' ? 'patterns' : 'colors'} <span class="arrow" aria-hidden="true"></span></span></div></a>`;
-const groups=[['Fabrics',b=>b.kind==='Fabric'],['Vinyls and leather looks',b=>b.kind==='Vinyl & leather look'],['Performance fabric',b=>b.kind==='Performance fabric']];
+const priceOnRequest = 'Ask A&J for pricing';
+function swatchUnit(book) {
+  if (book.highlights) return 'selected swatches';
+  return book.list[0].name === 'Pattern' ? 'patterns' : 'colors';
+}
+function bookCard(book) {
+  const price = Number.isFinite(book.price) ? `from ${money(book.price)} a yard` : priceOnRequest;
+  const coverLabel = book.highlights ? `${book.list[0].name} from ${book.name}` : `${book.name} sample book`;
+  return `<a class="book" id="open-book-${book.id}" data-book="${book.id}" href="#book-${book.id}">
+    <div class="cover"><img data-src="${esc(book.cover)}" width="400" height="300" alt="${esc(coverLabel)}" decoding="async"></div>
+    <div class="info"><h3>${esc(book.name)}</h3><div class="meta">${esc(book.kind)} · ${esc(price)}</div><span class="go action-cue">View ${book.list.length} ${swatchUnit(book)} <span class="arrow" aria-hidden="true"></span></span></div></a>`;
+}
+const groups = [
+  ['Fabrics', book => !book.highlights && book.kind === 'Fabric'],
+  ['Vinyls and leather looks', book => !book.highlights && book.kind === 'Vinyl & leather look'],
+  ['Performance fabric', book => !book.highlights && book.kind === 'Performance fabric'],
+  ['More Charlotte collections', book => book.highlights]
+];
 const projects = {
   all: {name: 'All books'},
   sofas: {
@@ -1436,8 +1568,12 @@ projectFilters.innerHTML = Object.entries(projects).map(([key, project]) =>
 
 const designerMaterial = fabrics.find(fabric => fabric.id === 'designer');
 const libraryIntro = document.getElementById('libraryIntro');
-const fullLibraryIntro = libraryIntro.textContent;
-let designerLibrary;
+const libraryViews = {
+  books: {title: 'Sample books', intro: libraryIntro.textContent},
+  'designer-books': {title: 'Designer Fabrics & Vinyl', intro: 'Choose a book to see its colors, patterns and fabric details.'},
+  'charlotte-collections': {title: 'More Charlotte collections', intro: 'Explore A&J’s fabric picks. Each book includes selected swatches and a link to the full collection at Charlotte Fabrics.'}
+};
+let libraryView;
 let selectedProject = 'all';
 
 // Assign real sources only to visible images on the current screen.
@@ -1456,27 +1592,34 @@ function watchPagePhotos(section) {
   section.querySelectorAll('img[data-src]:not([src])').forEach(image => pagePhotos.observe(image));
 }
 
-function showLibrary(designerOnly) {
-  if (designerOnly === designerLibrary) return;
-  designerLibrary = designerOnly;
-  document.getElementById('libraryTitle').textContent = designerOnly ? 'Designer Fabrics & Vinyl' : 'Sample books';
-  libraryIntro.textContent = designerOnly ? 'Choose a book to see its colors, patterns and fabric details.' : fullLibraryIntro;
-  document.getElementById('projectBrowseTools').hidden = designerOnly;
-  document.getElementById('allBooksLink').hidden = !designerOnly;
-  document.getElementById('supplierBooksNote').hidden = designerOnly;
-  showProject(designerOnly ? 'all' : selectedProject);
+function showLibrary(view) {
+  if (view === libraryView) return;
+  libraryView = view;
+  const fullLibrary = view === 'books';
+  document.getElementById('libraryTitle').textContent = libraryViews[view].title;
+  libraryIntro.textContent = libraryViews[view].intro;
+  document.getElementById('projectBrowseTools').hidden = !fullLibrary;
+  document.getElementById('featuredBooksLink').hidden = !fullLibrary;
+  document.getElementById('allBooksLink').hidden = fullLibrary;
+  document.getElementById('supplierBooksNote').hidden = !fullLibrary;
+  showProject(fullLibrary ? selectedProject : 'all');
 }
 
 function showProject(key) {
   const project = projects[key];
-  const wantedBooks = designerLibrary ? designerMaterial.books : project.books;
-  const matches = wantedBooks ? books.filter(book => wantedBooks.includes(book.id)) : books;
+  const matches = books.filter(book => {
+    if (libraryView === 'designer-books') return designerMaterial.books.includes(book.id);
+    if (libraryView === 'charlotte-collections') return Boolean(book.highlights);
+    return key === 'all' || project.books.includes(book.id) || book.projects?.includes(key);
+  });
   const bookGrid = document.getElementById('bookGrid');
   bookGrid.innerHTML = groups.map(([heading, inGroup]) => {
     const groupBooks = matches.filter(inGroup);
     if (!groupBooks.length) return '';
-    const startingPrice = Math.min(...groupBooks.map(book => book.price));
-    return `<section><h3 class="grp">${esc(heading)}, from ${money(startingPrice)} a yard</h3><div class="books">${groupBooks.map(bookCard).join('')}</div></section>`;
+    const priced = groupBooks.every(book => Number.isFinite(book.price));
+    const label = priced ? `${heading}, from ${money(Math.min(...groupBooks.map(book => book.price)))} a yard` : heading;
+    const title = libraryView === 'charlotte-collections' ? '' : `<h3 class="grp">${esc(label)}</h3>`;
+    return `<section>${title}<div class="books">${groupBooks.map(bookCard).join('')}</div></section>`;
   }).join('');
   projectFilters.querySelectorAll('button').forEach(button => {
     button.setAttribute('aria-pressed', button.dataset.use === key);
@@ -1605,7 +1748,7 @@ function setUpSwatchFilters(book, grid) {
   document.getElementById('patternLabel').hidden = !isLarge || !codeOnly;
   select.onchange = search.oninput = null;
   search.value = '';
-  const unit = codeOnly ? 'patterns' : 'colors';
+  const unit = swatchUnit(book);
   count.textContent = `${book.list.length} ${unit}`;
   if (!isLarge) return;
 
@@ -1647,7 +1790,7 @@ function openBook(book, color, requestedCode) {
   const title = document.getElementById('dlgTitle');
   title.textContent = book.name;
   document.getElementById('dlgDesc').textContent = book.desc;
-  document.getElementById('dlgPrice').textContent = `From ${money(book.price)}/yd`;
+  document.getElementById('dlgPrice').textContent = Number.isFinite(book.price) ? `From ${money(book.price)}/yd` : priceOnRequest;
   document.getElementById('fabricSpecs').open = false;
   swatchPhotos.disconnect();
   swatchGrid.innerHTML = book.list.map((item, index) =>
@@ -1689,14 +1832,14 @@ const pages = ['guide', 'prices', 'fabrics', 'books', 'visit', 'quote'];
 const sections = pages.map(id => document.getElementById(id));
 let activeView = 'guide';
 let focusSequence = 0;
-const viewFor = name => name === 'designer-books' ? 'books' : name;
-const isPage = name => pages.includes(name) || name === 'designer-books';
+const viewFor = name => Object.hasOwn(libraryViews, name) ? 'books' : name;
+const isPage = name => pages.includes(viewFor(name));
 const stateForPage = () => history.state?.guideEntry || {};
 history.scrollRestoration = 'manual';
 
 function showPage(name, behindBook = false) {
   const view = viewFor(name);
-  if (view === 'books') showLibrary(name === 'designer-books');
+  if (view === 'books') showLibrary(name);
   for (const section of sections) section.classList.toggle('active-page', section.id === view);
   for (const link of guideNav.querySelectorAll('a')) {
     if (link.hash === '#' + view) link.setAttribute('aria-current', 'page');
